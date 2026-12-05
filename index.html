@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intern — Bharat Student Career & Innovation Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#F4F2EE',
+            ink: '#1C1917',
+            muted: '#57534E',
+            terracotta: '#C2410C',
+            forest: '#0F766E',
+            navbg: '#0B1120',
+            navpill: '#131C31',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F2EE;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Editorial Card Styling */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E2DC;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-card:hover {
+      border-color: #D6D3D1;
+      box-shadow: 0 6px 20px -6px rgba(28, 25, 23, 0.08);
+    }
+
+    /* Sliding Navigation Pill */
+    #navIndicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(180, 118, 32, 0.32) 0%, rgba(15, 118, 110, 0.35) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.16);
+      transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-tab {
+      position: relative;
+      z-index: 1;
+      color: #CBD5E1;
+      transition: color 0.25s ease;
+    }
+    .nav-tab:hover {
+      color: #F8FAFC;
+    }
+    .nav-tab.active-tab {
+      color: #FBBF24;
+      font-weight: 600;
+    }
+
+    /* Directional Section Slide Transitions */
+    @keyframes slideInFromRight {
+      0% { opacity: 0; transform: translateX(36px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInFromLeft {
+      0% { opacity: 0; transform: translateX(-36px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .slide-right {
+      animation: slideInFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-left {
+      animation: slideInFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F4F2EE; }
+    ::-webkit-scrollbar-thumb { background: #D6D3D1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A8A29E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0B1120] border-b border-slate-800/90 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[74px] flex items-center gap-3 sm:gap-4">
+
+      <!-- Left Cluster: Brand Logo + Context-Aware Search Bar -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <button onclick="switchSection('home')" class="flex items-center gap-3 text-left shrink-0 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#1A1F35] to-[#0F172A] border border-amber-500/40 flex items-center justify-center shadow-inner group-hover:border-amber-400/70 transition">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 5C14.2 9.5 14.2 14.5 16 19C17.8 14.5 17.8 9.5 16 5Z" fill="url(#petalCenter)"/>
+              <path d="M11 8.5C9.5 12.8 11 17.2 14.8 19.5C14.5 15.2 13.2 11.4 11 8.5Z" fill="#F97316"/>
+              <path d="M21 8.5C22.5 12.8 21 17.2 17.2 19.5C17.5 15.2 18.8 11.4 21 8.5Z" fill="#EC4899"/>
+              <path d="M6.5 13.5C7.2 17.8 10.6 20.6 14.8 20.8C12.8 17.5 9.8 15 6.5 13.5Z" fill="#F59E0B"/>
+              <path d="M25.5 13.5C24.8 17.8 21.4 20.6 17.2 20.8C19.2 17.5 22.2 15 25.5 13.5Z" fill="#06B6D4"/>
+              <path d="M9 22.5C13.5 24.5 18.5 24.5 23 22.5C20.5 25.2 11.5 25.2 9 22.5Z" fill="#2DD4BF"/>
+              <defs>
+                <linearGradient id="petalCenter" x1="16" y1="5" x2="16" y2="19" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FBBF24"/>
+                  <stop offset="1" stop-color="#F43F5E"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-amber-200 to-teal-300 bg-clip-text text-transparent">Intern</span>
+              <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/40">BHARAT</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium tracking-wide hidden sm:block">Learn • Build • Get Hired</p>
+          </div>
+        </button>
+
+        <!-- Dynamic Search Bar (Hides smoothly on Profile section) -->
+        <div id="globalSearchWrapper" class="origin-left transition-all duration-300 ease-out overflow-hidden w-44 sm:w-64 md:w-72 opacity-100 scale-100">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+            <input
+              id="globalSearchInput"
+              type="text"
+              oninput="handleGlobalSearch(this.value)"
+              placeholder="Search achievements, peers..."
+              class="w-full pl-9 pr-8 py-2 rounded-full bg-[#131C31] border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/15 transition"
+            />
+            <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-white">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upper-Right Section Navigation Pill -->
+      <nav id="sectionNavBar" class="ml-auto shrink-0 relative flex items-center bg-[#131C31] border border-slate-700/80 rounded-full p-1 shadow-inner overflow-x-auto max-w-full">
+        <div id="navIndicator"></div>
+
+        <button data-tab="home" onclick="switchSection('home')" class="nav-tab active-tab flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+
+        <button data-tab="internships" onclick="switchSection('internships')" class="nav-tab flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>Internships</span>
+        </button>
+
+        <button data-tab="hackathons" onclick="switchSection('hackathons')" class="nav-tab flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span>Hackathons</span>
+        </button>
+
+        <button data-tab="learn" onclick="switchSection('learn')" class="nav-tab flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="brain" class="w-4 h-4"></i>
+          <span>Learn</span>
+        </button>
+
+        <button data-tab="profile" onclick="openOwnProfile()" class="nav-tab flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="user-square-2" class="w-4 h-4"></i>
+          <span>Profile</span>
+          <span id="navUnreadDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. HOME SECTION (LINKEDIN-STYLE FEED) ==================== -->
+    <section id="section-home" class="app-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left LinkedIn-Style Student Identity Card -->
+        <aside class="lg:col-span-3 space-y-4">
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div class="h-16 bg-cover bg-center relative" id="sidebarCoverMini" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80');">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            </div>
+            <div class="px-4 pb-4 -mt-9 relative text-center">
+              <img onclick="openOwnProfile()" id="sidebarAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile" class="w-16 h-16 mx-auto rounded-full object-cover border-4 border-white shadow-md bg-stone-200 cursor-pointer" />
+              <button onclick="openOwnProfile()" id="sidebarName" class="mt-2 font-bold text-base text-ink hover:underline inline-flex items-center justify-center gap-1">
+                <span id="sidebarNameText">Sahadeb Das</span>
+                <i data-lucide="badge-check" class="w-4 h-4 text-forest"></i>
+              </button>
+              <p id="sidebarHeadline" class="text-xs text-muted mt-0.5 leading-relaxed line-clamp-2">B.Tech CSE (1st Year) • PW Institute of Innovation, Lucknow</p>
+
+              <div class="mt-4 pt-3.5 border-t border-stone-200/80 space-y-2 text-xs text-left">
+                <div class="flex justify-between items-center py-0.5">
+                  <span class="text-muted font-medium">Profile viewers</span>
+                  <span class="font-bold text-forest">418</span>
+                </div>
+                <div class="flex justify-between items-center py-0.5">
+                  <span class="text-muted font-medium">Post impressions</span>
+                  <span id="sidebarImpressionCount" class="font-bold text-ink">1,290</span>
+                </div>
+                <div class="flex justify-between items-center py-0.5">
+                  <span class="text-muted font-medium">Hackathons registered</span>
+                  <span id="sidebarHackCount" class="font-bold text-terracotta">2</span>
+                </div>
+                <div class="flex justify-between items-center py-0.5">
+                  <span class="text-muted font-medium">Mock interviews</span>
+                  <span id="sidebarMockCount" class="font-bold text-ink">4 completed</span>
+                </div>
+              </div>
+
+              <button onclick="openOwnProfile()" class="mt-4 w-full py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-xs font-semibold text-ink transition flex items-center justify-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-terracotta"></i>
+                <span>My Portfolio & Activity</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Communities / Groups Card -->
+          <div class="editorial-card rounded-2xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-2.5">Campus & Tech Groups</h3>
+            <ul class="space-y-2 text-xs font-medium text-stone-700">
+              <li class="flex items-center gap-2 hover:text-ink cursor-pointer">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-forest shrink-0"></i>
+                <span class="truncate">PWIOI Lucknow Builders Club</span>
+              </li>
+              <li class="flex items-center gap-2 hover:text-ink cursor-pointer">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
+                <span class="truncate">Java & DSA Problem Solvers India</span>
+              </li>
+              <li class="flex items-center gap-2 hover:text-ink cursor-pointer">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                <span class="truncate">First-Year Hackathon Squads</span>
+              </li>
+            </ul>
+            <div class="mt-3 pt-3 border-t border-stone-100 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-orange-50 text-terracotta text-[11px] font-semibold">#BuildInPublic</span>
+              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-forest text-[11px] font-semibold">#HackathonWin</span>
+              <span class="px-2 py-0.5 rounded-md bg-stone-100 text-muted text-[11px] font-semibold">#Internship2026</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center LinkedIn-Style Feed Column -->
+        <div class="lg:col-span-6 space-y-4">
+
+          <!-- LinkedIn-Style "Start a post" Composer Card -->
+          <div class="editorial-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-3">
+              <img onclick="openOwnProfile()" id="composerAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="You" class="w-11 h-11 rounded-full object-cover border border-stone-200 shrink-0 cursor-pointer" />
+              <button
+                onclick="openPostComposerModal('Project Milestone')"
+                class="flex-1 text-left px-4 py-3 rounded-full bg-stone-100/90 hover:bg-stone-200/70 border border-stone-200/90 text-xs sm:text-sm font-medium text-muted transition"
+              >
+                Start a post — share an achievement, project, or certificate...
+              </button>
+            </div>
+
+            <!-- LinkedIn Action Shortcuts Row -->
+            <div class="mt-3.5 pt-2.5 border-t border-stone-100 grid grid-cols-3 gap-2">
+              <button onclick="openPostComposerModal('Project Snapshot', true)" class="flex items-center justify-center gap-2 py-2 px-2 rounded-xl hover:bg-stone-100 text-xs font-semibold text-stone-700 transition">
+                <i data-lucide="image" class="w-4 h-4 text-sky-600"></i>
+                <span>Media / Demo</span>
+              </button>
+              <button onclick="openPostComposerModal('Hackathon Win')" class="flex items-center justify-center gap-2 py-2 px-2 rounded-xl hover:bg-stone-100 text-xs font-semibold text-stone-700 transition">
+                <i data-lucide="award" class="w-4 h-4 text-terracotta"></i>
+                <span>Celebrate Win</span>
+              </button>
+              <button onclick="openPostComposerModal('Internship Offer')" class="flex items-center justify-center gap-2 py-2 px-2 rounded-xl hover:bg-stone-100 text-xs font-semibold text-stone-700 transition">
+                <i data-lucide="briefcase" class="w-4 h-4 text-forest"></i>
+                <span>Career Update</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Posts Stream -->
+          <div id="feedContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Right Column: Tech World Radar + Student Network Messaging -->
+        <aside class="lg:col-span-3 space-y-4">
+
+          <!-- TECH WORLD & STUDENT RADAR CARD -->
+          <div class="editorial-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-1.5">
+                <h3 class="font-bold text-sm text-ink">Tech World Radar</h3>
+                <span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-terracotta text-[10px] font-bold uppercase tracking-wide flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+                  LIVE
+                </span>
+              </div>
+              <button onclick="refreshTechNews()" title="Refresh Tech Bulletins" class="p-1.5 rounded-lg hover:bg-stone-100 text-muted hover:text-ink transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl text-[10px] font-semibold mb-3 overflow-x-auto">
+              <button onclick="setTechNewsFilter('all')" id="newsTab-all" class="news-tab flex-1 py-1 px-2 rounded-lg bg-white text-ink shadow-xs whitespace-nowrap transition">All</button>
+              <button onclick="setTechNewsFilter('opportunities')" id="newsTab-opportunities" class="news-tab flex-1 py-1 px-2 rounded-lg text-muted hover:text-ink whitespace-nowrap transition">Jobs</button>
+              <button onclick="setTechNewsFilter('scholarships')" id="newsTab-scholarships" class="news-tab flex-1 py-1 px-2 rounded-lg text-muted hover:text-ink whitespace-nowrap transition">Grants</button>
+              <button onclick="setTechNewsFilter('innovation')" id="newsTab-innovation" class="news-tab flex-1 py-1 px-2 rounded-lg text-muted hover:text-ink whitespace-nowrap transition">Tech & AI</button>
+            </div>
+
+            <!-- Tech News List -->
+            <div id="techNewsList" class="space-y-2.5"></div>
+
+            <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px]">
+              <span id="techNewsTimestamp" class="text-muted">Updated Dec 5, 2026</span>
+              <button onclick="openSavedNewsView()" class="font-semibold text-forest hover:underline flex items-center gap-1">
+                <i data-lucide="bookmark" class="w-3 h-3"></i>
+                <span>Saved (<span id="savedNewsCount">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Network & Student Messaging Card -->
+          <div class="editorial-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-sm text-ink">Network & Messages</h3>
+                <span id="networkUnreadBadge" class="px-1.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold">1</span>
+              </div>
+              <button onclick="openDirectMessage('Aditya Tiwari')" class="text-[11px] font-semibold text-forest hover:underline flex items-center gap-1">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Inbox</span>
+              </button>
+            </div>
+
+            <!-- Filter Pills: All / Connected / Chats -->
+            <div class="grid grid-cols-3 gap-1 bg-stone-100 p-1 rounded-xl text-[11px] font-semibold mb-3">
+              <button onclick="setNetworkFilter('all')" id="netTab-all" class="net-tab py-1 rounded-lg bg-white text-ink shadow-xs transition">All</button>
+              <button onclick="setNetworkFilter('connected')" id="netTab-connected" class="net-tab py-1 rounded-lg text-muted hover:text-ink transition">Connected</button>
+              <button onclick="setNetworkFilter('chats')" id="netTab-chats" class="net-tab py-1 rounded-lg text-muted hover:text-ink transition">Chats</button>
+            </div>
+
+            <!-- Quick Search Peer Input -->
+            <div class="relative mb-3">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="networkPeerSearch"
+                type="text"
+                oninput="filterNetworkPeers(this.value)"
+                placeholder="Find peer to connect or chat..."
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200/90 text-xs text-ink placeholder-stone-400 focus:outline-none focus:border-forest focus:bg-white transition"
+              />
+            </div>
+
+            <!-- Student List with Connect + Message Buttons -->
+            <div id="peerSuggestionsList" class="space-y-3.5"></div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERNSHIPS SECTION ==================== -->
+    <section id="section-internships" class="app-section hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Curated Student Roles</span>
+          <h1 class="font-serif text-3xl font-semibold text-ink mt-1">Internship Opportunities</h1>
+          <p class="text-sm text-muted mt-1">Verified summer, winter, and remote internships built for college students.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="internshipFilterBar">
+          <button onclick="filterInternships('All')" class="intern-filter active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white">All Roles</button>
+          <button onclick="filterInternships('Remote')" class="intern-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-muted hover:text-ink">Remote</button>
+          <button onclick="filterInternships('Engineering')" class="intern-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-muted hover:text-ink">Engineering</button>
+          <button onclick="filterInternships('Design')" class="intern-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-muted hover:text-ink">Product & UI</button>
+        </div>
+      </div>
+
+      <div id="internshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 3. HACKATHONS SECTION ==================== -->
+    <section id="section-hackathons" class="app-section hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-forest">Build • Compete • Win</span>
+          <h1 class="font-serif text-3xl font-semibold text-ink mt-1">Upcoming Hackathons</h1>
+          <p class="text-sm text-muted mt-1">Discover national & campus hackathons and register your squad in one click.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-muted bg-white px-3.5 py-2 rounded-xl border border-stone-200">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-forest"></i>
+          <span>Registered: <strong id="hackRegisteredBadge" class="text-ink">2</strong></span>
+        </div>
+      </div>
+
+      <div id="hackathonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== 4. LEARN SECTION (SKILLS, SUBJECT MCQs & AI MOCK INTERVIEWS) ==================== -->
+    <section id="section-learn" class="app-section hidden">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Skill Studio • Quizzes • AI Interviewer</span>
+          <h1 class="font-serif text-3xl font-semibold text-ink mt-1">Learn, Practice & Get Interview-Ready</h1>
+          <p class="text-sm text-muted mt-1">Master core programming subjects, test your concepts with timed MCQs, and simulate AI mock interviews.</p>
+        </div>
+
+        <!-- 3-Mode Switcher Tabs -->
+        <div class="inline-flex flex-wrap bg-white p-1.5 rounded-2xl border border-stone-200 shadow-2xs gap-1">
+          <button onclick="switchLearnMode('skills')" id="learnModeBtn-skills" class="learn-mode-btn px-4 py-2 rounded-xl text-xs font-bold bg-ink text-white flex items-center gap-1.5 transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>Learn Skills</span>
+          </button>
+          <button onclick="switchLearnMode('mcq')" id="learnModeBtn-mcq" class="learn-mode-btn px-4 py-2 rounded-xl text-xs font-bold text-muted hover:text-ink flex items-center gap-1.5 transition">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+            <span>Practice MCQs</span>
+          </button>
+          <button onclick="switchLearnMode('mock')" id="learnModeBtn-mock" class="learn-mode-btn px-4 py-2 rounded-xl text-xs font-bold text-muted hover:text-ink flex items-center gap-1.5 transition">
+            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+            <span>AI Mock Interview</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== SUB-SECTION A: LEARN SKILLS (JAVA, PYTHON, WEB, DSA) ===== -->
+      <div id="learnSub-skills" class="space-y-6">
+        <!-- Subject Track Cards -->
+        <div id="skillCoursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Interactive Course Lesson Reader -->
+        <div class="editorial-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="courseBadge" class="px-2.5 py-1 rounded-md bg-amber-50 text-terracotta text-xs font-bold">Java Programming</span>
+                <span id="courseProgressPill" class="text-xs font-semibold text-forest">1 of 3 modules completed</span>
+              </div>
+              <h2 id="courseModuleTitle" class="text-lg sm:text-xl font-bold text-ink mt-2">Module 1: Object-Oriented Programming & Polymorphism</h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="jumpToSubjectMcq()" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-orange-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                <span id="jumpMcqBtnLabel">Practice Java MCQs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5">
+            <!-- Module Syllabus Sidebar -->
+            <div class="lg:col-span-4 space-y-2" id="courseModulesList"></div>
+
+            <!-- Lesson Content & Code Example -->
+            <div class="lg:col-span-8 space-y-4">
+              <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Concept Breakdown</h3>
+                <p id="courseLessonConcept" class="text-sm text-stone-800 leading-relaxed"></p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-muted">Practical Code Example</span>
+                  <button onclick="copyLessonCode()" class="text-xs font-semibold text-forest hover:underline flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy Snippet</span>
+                  </button>
+                </div>
+                <pre class="p-4 rounded-2xl bg-[#0B1120] text-slate-100 text-xs sm:text-sm overflow-x-auto leading-relaxed font-mono"><code id="courseLessonCode"></code></pre>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button id="markModuleDoneBtn" onclick="toggleCurrentModuleDone()" class="px-4 py-2.5 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Mark Module Complete</span>
+                </button>
+                <button onclick="nextCourseModule()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-xs font-semibold transition">
+                  Next Module →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-SECTION B: PRACTICE SUBJECT MCQs ===== -->
+      <div id="learnSub-mcq" class="hidden space-y-6">
+        <!-- Subject Selector Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="mcqSubjectTabs"></div>
+          <div class="flex items-center gap-3 text-xs font-semibold bg-white px-4 py-2 rounded-xl border border-stone-200">
+            <span class="text-muted">Score: <strong id="mcqScoreText" class="text-forest">0 / 0</strong></span>
+            <span>•</span>
+            <button onclick="resetSubjectMcq()" class="text-terracotta hover:underline">Reset Quiz</button>
+          </div>
+        </div>
+
+        <!-- MCQ Arena Card -->
+        <div class="editorial-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+            <span id="mcqSubjectBadge" class="px-2.5 py-1 rounded-md bg-teal-50 text-forest text-xs font-bold">Java Programming MCQ</span>
+            <span id="mcqProgressLabel" class="text-xs font-semibold text-muted">Question 1 of 4</span>
+          </div>
+
+          <div class="py-6">
+            <h3 id="mcqQuestionText" class="text-lg sm:text-xl font-bold text-ink leading-snug"></h3>
+            <pre id="mcqCodeBlock" class="hidden mt-3 p-3.5 rounded-xl bg-[#0B1120] text-slate-100 text-xs font-mono overflow-x-auto"></pre>
+
+            <div id="mcqOptionsList" class="mt-5 space-y-2.5"></div>
+
+            <div id="mcqExplanationBox" class="hidden mt-5 p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2"></div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <button onclick="prevMcqQuestion()" id="mcqPrevBtn" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-muted hover:text-ink disabled:opacity-40">← Previous</button>
+              <button onclick="nextMcqQuestion()" id="mcqNextBtn" class="px-5 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs font-semibold transition">Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-SECTION C: AI MOCK INTERVIEW ARENA ===== -->
+      <div id="learnSub-mock" class="hidden space-y-6">
+        <div id="learnTracksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div id="interviewArena" class="editorial-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="arenaTrackBadge" class="px-2.5 py-1 rounded-md bg-teal-50 text-forest text-xs font-bold">Java & OOPs Core</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-terracotta text-[11px] font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i> AI Interviewer</span>
+              </div>
+              <h2 id="arenaProgressText" class="text-sm font-semibold text-muted mt-1.5">Question 1 of 3</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-4 h-4 text-terracotta"></i>
+                <span id="arenaTimer">02:00</span>
+              </div>
+              <button onclick="resetInterviewArena()" class="text-xs font-semibold text-muted hover:text-ink underline">Restart</button>
+            </div>
+          </div>
+
+          <div id="arenaBody" class="py-6">
+            <h3 id="arenaQuestion" class="text-lg sm:text-xl font-bold text-ink leading-snug">
+              Explain the difference between method overloading and method overriding in Java, and how runtime polymorphism resolves overridden methods.
+            </h3>
+
+            <textarea
+              id="arenaAnswerInput"
+              rows="5"
+              placeholder="Structure your answer clearly with definitions, a real-world example, and time/memory implications..."
+              class="mt-4 w-full rounded-xl bg-stone-50 border border-stone-200 p-4 text-sm text-ink placeholder-stone-400 focus:outline-none focus:border-forest focus:bg-white transition"
+            ></textarea>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-xs text-muted">Tip: Aim for 30+ words covering core concepts and edge cases.</p>
+              <button onclick="submitInterviewAnswer()" class="px-5 py-2.5 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <span>AI Evaluate & Next</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="arenaFeedback" class="hidden mt-4 p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROFILE SECTION ==================== -->
+    <section id="section-profile" class="app-section hidden">
+      <div class="space-y-6">
+
+        <!-- Viewing Peer Banner -->
+        <div id="viewingPeerBanner" class="hidden editorial-card rounded-2xl px-4 sm:px-5 py-3 bg-amber-50/70 border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+            <i data-lucide="user-check" class="w-4 h-4 text-terracotta shrink-0"></i>
+            <span class="text-stone-700">Viewing <strong id="viewingPeerLabel" class="text-ink">Student</strong>'s public student profile</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="returnFromProfile()" class="px-3.5 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span id="returnFromPeerLabel">Back to Feed</span>
+            </button>
+            <button onclick="openOwnProfile()" class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-ink text-xs font-semibold transition">
+              My Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Header Card with Name Fixed on Background Cover Image -->
+        <div class="editorial-card rounded-3xl overflow-hidden">
+          <div id="profileCoverBanner" class="relative h-52 sm:h-64 w-full bg-cover bg-center transition-all duration-300" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80');">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
+
+            <button id="changeCoverBtn" onclick="openEditProfileModal()" class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md text-white text-xs font-medium border border-white/20 flex items-center gap-1.5 transition">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span>Change Cover</span>
+            </button>
+
+            <!-- Fixed Name & Tagline Anchored on Background Cover Image -->
+            <div class="absolute bottom-4 left-32 sm:left-44 right-4 sm:right-6 text-white">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="profileFixedName" class="text-xl sm:text-3xl font-extrabold tracking-tight drop-shadow-sm">Sahadeb Das</h1>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold backdrop-blur-sm">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Student
+                </span>
+              </div>
+              <p id="profileFixedHeadline" class="text-xs sm:text-sm text-stone-200 mt-1 line-clamp-2 drop-shadow-sm">
+                1st Year B.Tech CSE • PW Institute of Innovation (PWIOI), Lucknow • Java, Python & Full-Stack Builder
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-8 pb-6 pt-4 relative">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex items-end gap-4">
+                <div class="relative -mt-16 sm:-mt-20 shrink-0 group">
+                  <img
+                    id="profileAvatarImg"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+                    alt="Profile Avatar"
+                    class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-white shadow-lg bg-stone-200"
+                  />
+                  <button
+                    id="changeAvatarBtn"
+                    onclick="openEditProfileModal()"
+                    title="Change Profile Photo"
+                    class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-xl bg-ink/90 hover:bg-terracotta text-white flex items-center justify-center shadow-md border border-white/30 transition"
+                  >
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div class="text-xs text-muted space-y-1 pt-1">
+                  <p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta"></i> <span id="profileLocationText">Lucknow, Uttar Pradesh (From Durgapur, WB)</span></p>
+                  <p class="flex items-center gap-1.5"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-forest"></i> <span id="profileBatchText">Batch of 2026–2030 • Computer Science & AI</span></p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 self-start sm:self-center">
+                <button id="editProfilePrimaryBtn" onclick="openEditProfileModal()" class="px-4 py-2 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>Edit Profile</span>
+                </button>
+                <button id="connectViewedPeerBtn" onclick="toggleViewedPeerConnection()" class="hidden px-4 py-2 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                  <span>Connect</span>
+                </button>
+                <button id="messageViewedPeerBtn" onclick="openDirectMessage(viewedPeerName)" class="hidden px-4 py-2 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                  <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                  <span>Message</span>
+                </button>
+              </div>
+            </div>
+
+            <p id="profileBioText" class="mt-4 text-sm text-stone-700 leading-relaxed max-w-3xl">
+              Passionate first-year Computer Science undergraduate building practical web platforms, solving algorithmic problems in Java & Python, and participating in national hackathons.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROFILE NOTIFICATION BAR / ACTIVITY INBOX (Own Profile Only) -->
+        <div id="profileNotificationsCard" class="editorial-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-terracotta">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-bold text-base text-ink">Notifications & Activity</h2>
+                  <span id="profileUnreadBadge" class="px-2 py-0.5 rounded-full bg-terracotta text-white text-[11px] font-bold">3 Unread</span>
+                </div>
+                <p class="text-xs text-muted">Updates on hackathon shortlists, internship views, and peer interactions.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex bg-stone-100 p-1 rounded-xl text-xs font-semibold">
+                <button onclick="filterNotifications('all')" id="notifTab-all" class="notif-filter px-2.5 py-1 rounded-lg bg-white text-ink shadow-xs">All</button>
+                <button onclick="filterNotifications('unread')" id="notifTab-unread" class="notif-filter px-2.5 py-1 rounded-lg text-muted hover:text-ink">Unread</button>
+                <button onclick="filterNotifications('hackathons')" id="notifTab-hackathons" class="notif-filter px-2.5 py-1 rounded-lg text-muted hover:text-ink">Hackathons</button>
+              </div>
+              <button onclick="markAllNotificationsRead()" class="px-3 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-forest transition">
+                Mark all read
+              </button>
+            </div>
+          </div>
+
+          <div id="profileNotificationsList" class="mt-4 space-y-2.5"></div>
+        </div>
+
+        <!-- Skills & Featured Projects Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h3 class="font-bold text-base text-ink mb-3">Core Technical Stack</h3>
+            <div id="profileSkillsList" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="lg:col-span-2 editorial-card rounded-2xl p-5 sm:p-6">
+            <h3 class="font-bold text-base text-ink mb-3">Featured Student Builds</h3>
+            <div id="profileProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: TECH WORLD NEWS READER ==================== -->
+  <div id="techNewsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200">
+        <div class="flex items-center gap-2">
+          <span id="newsModalBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-terracotta text-[11px] font-bold uppercase">Student Opportunity</span>
+          <span id="newsModalSource" class="text-xs text-muted font-medium">Tech Radar</span>
+        </div>
+        <button onclick="closeTechNewsModal()" class="p-1.5 rounded-full hover:bg-stone-100 text-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <h3 id="newsModalTitle" class="font-bold text-lg text-ink leading-snug">Headline</h3>
+        <p id="newsModalMeta" class="text-xs font-semibold text-forest"></p>
+        <p id="newsModalSummary" class="text-sm text-stone-700 leading-relaxed"></p>
+
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted block">Key Student Takeaway</span>
+          <p id="newsModalTakeaway" class="text-xs text-ink font-medium leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="newsModalBookmarkBtn" onclick="toggleActiveNewsBookmark()" class="px-3.5 py-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-xs font-semibold text-ink flex items-center gap-1.5 transition">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+          <span>Save Update</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="shareNewsToFeed()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-ink flex items-center gap-1.5 transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Share to Feed</span>
+          </button>
+          <button id="newsModalActionBtn" onclick="triggerNewsAction()" class="px-4 py-2 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs font-semibold transition">
+            Explore Track →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-UP DIRECT MESSAGING DRAWER ==================== -->
+  <div id="directMessageDrawer" class="fixed bottom-4 right-4 z-50 hidden w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex-col">
+    <!-- Chat Header -->
+    <div class="px-4 py-3 bg-[#0B1120] text-white flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="relative shrink-0">
+          <img id="dmPeerAvatar" src="" alt="Peer" class="w-9 h-9 rounded-full object-cover border border-amber-400/50" />
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0B1120] absolute bottom-0 right-0"></span>
+        </div>
+        <div class="min-w-0">
+          <button id="dmPeerNameBtn" onclick="openStudentProfile(activeChatPeerName)" class="text-xs sm:text-sm font-bold text-white hover:text-amber-300 truncate block text-left">Peer Name</button>
+          <p id="dmPeerStatus" class="text-[10px] text-slate-300 truncate">Active now • Student Network</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="dmConnectQuickBtn" onclick="toggleChatPeerConnection()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-amber-300 transition">
+          Connect
+        </button>
+        <button onclick="closeDirectMessage()" class="p-1.5 rounded-full hover:bg-white/10 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thread Switcher Strip -->
+    <div id="dmThreadTabs" class="px-3 py-2 bg-stone-50 border-b border-stone-200/80 flex items-center gap-1.5 overflow-x-auto"></div>
+
+    <!-- Messages Body -->
+    <div id="dmMessagesBody" class="p-3.5 h-64 overflow-y-auto space-y-2.5 bg-[#FAF9F6]"></div>
+
+    <!-- Quick Icebreaker Chips -->
+    <div class="px-3 py-1.5 bg-white border-t border-stone-100 flex items-center gap-1.5 overflow-x-auto">
+      <button onclick="sendQuickPrompt('Hey! Want to team up for the upcoming hackathon?')" class="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-amber-50 hover:text-terracotta text-[11px] font-medium text-stone-700 whitespace-nowrap transition">🤝 Team up for hackathon?</button>
+      <button onclick="sendQuickPrompt('Loved your recent build! Would love to connect and swap notes.')" class="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-teal-50 hover:text-forest text-[11px] font-medium text-stone-700 whitespace-nowrap transition">🚀 Loved your project</button>
+    </div>
+
+    <!-- Message Input Box -->
+    <div class="p-3 bg-white border-t border-stone-200 flex items-center gap-2">
+      <input
+        id="dmMessageInput"
+        type="text"
+        onkeydown="if(event.key==='Enter') sendDirectMessage()"
+        placeholder="Write a message..."
+        class="flex-1 px-3.5 py-2 rounded-full bg-stone-100 border border-stone-200 text-xs text-ink placeholder-stone-400 focus:outline-none focus:border-forest focus:bg-white transition"
+      />
+      <button onclick="sendDirectMessage()" class="w-9 h-9 rounded-full bg-forest hover:bg-teal-800 text-white flex items-center justify-center shrink-0 transition shadow-xs">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LINKEDIN-STYLE POST COMPOSER ==================== -->
+  <div id="postComposerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <div class="flex items-center gap-3">
+          <img id="modalComposerAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="w-10 h-10 rounded-full object-cover border border-stone-200" />
+          <div>
+            <h3 id="modalComposerName" class="font-bold text-sm text-ink">Sahadeb Das</h3>
+            <span class="text-[11px] text-muted">Post to Anyone • Student Network</span>
+          </div>
+        </div>
+        <button onclick="closePostComposerModal()" class="p-1.5 rounded-full hover:bg-stone-100 text-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-muted">Achievement Type:</span>
+          <select id="modalPostTag" class="text-xs font-semibold bg-amber-50 text-terracotta border border-amber-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
+            <option value="Hackathon Win">🏆 Hackathon Win</option>
+            <option value="Project Milestone">🚀 Project Milestone</option>
+            <option value="Internship Offer">💼 Internship Offer</option>
+            <option value="Certification">📜 Certification Earned</option>
+            <option value="Open Source">💻 Open Source Contribution</option>
+          </select>
+        </div>
+
+        <textarea
+          id="modalPostText"
+          rows="4"
+          placeholder="What milestone or project did you accomplish today? Use #hashtags to reach peers and recruiters..."
+          class="w-full rounded-2xl bg-stone-50 border border-stone-200 p-3.5 text-sm text-ink placeholder-stone-400 focus:outline-none focus:border-terracotta focus:bg-white transition"
+        ></textarea>
+
+        <div id="postMediaInputBox" class="space-y-2">
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-ink cursor-pointer transition">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5 text-sky-600"></i>
+              <span>Attach Certificate / Project Photo</span>
+              <input type="file" accept="image/*" onchange="handlePostImageUpload(event)" class="hidden" />
+            </label>
+            <input id="modalPostImageUrl" type="text" placeholder="Or paste screenshot URL..." oninput="previewPostImage(this.value)" class="flex-1 px-3 py-1.5 rounded-xl border border-stone-200 text-xs text-ink focus:outline-none" />
+          </div>
+          <div id="modalPostImagePreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-stone-200">
+            <img id="modalPostImagePreview" src="" class="w-full max-h-48 object-cover" />
+            <button onclick="clearPostImage()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 text-white flex items-center justify-center text-xs">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-stone-200 flex items-center justify-between">
+        <span class="text-[11px] text-muted">Visible in the main student feed</span>
+        <button onclick="publishAchievementFromModal()" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-orange-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Post
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT PROFILE & PHOTOS ==================== -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <h3 class="font-bold text-lg text-ink">Edit Profile & Photos</h3>
+        <button onclick="closeEditProfileModal()" class="p-1.5 rounded-full hover:bg-stone-100 text-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Profile Photo</label>
+          <div class="flex items-center gap-3">
+            <img id="modalAvatarPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" class="w-14 h-14 rounded-2xl object-cover border border-stone-200" />
+            <div class="flex-1 space-y-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-ink cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Upload from Device</span>
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'avatar')" class="hidden" />
+              </label>
+              <input id="editAvatarUrl" type="text" placeholder="Or paste image URL..." oninput="document.getElementById('modalAvatarPreview').src = this.value || defaultAvatar" class="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-ink focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="text-[11px] text-muted">Presets:</span>
+            <button type="button" onclick="setAvatarPreset('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80')" class="w-7 h-7 rounded-lg overflow-hidden border border-stone-300"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover"/></button>
+            <button type="button" onclick="setAvatarPreset('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80')" class="w-7 h-7 rounded-lg overflow-hidden border border-stone-300"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover"/></button>
+            <button type="button" onclick="setAvatarPreset('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80')" class="w-7 h-7 rounded-lg overflow-hidden border border-stone-300"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover"/></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Background Cover Image</label>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-ink cursor-pointer transition shrink-0">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>Upload Cover</span>
+              <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'cover')" class="hidden" />
+            </label>
+            <input id="editCoverUrl" type="text" placeholder="Or paste cover banner URL..." class="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-ink focus:outline-none focus:border-terracotta" />
+          </div>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="text-[11px] text-muted">Cover Themes:</span>
+            <button type="button" onclick="document.getElementById('editCoverUrl').value='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80'" class="px-2 py-0.5 rounded bg-stone-100 text-[11px] font-medium hover:bg-stone-200">Workspace</button>
+            <button type="button" onclick="document.getElementById('editCoverUrl').value='https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80'" class="px-2 py-0.5 rounded bg-stone-100 text-[11px] font-medium hover:bg-stone-200">Horizon</button>
+            <button type="button" onclick="document.getElementById('editCoverUrl').value='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80'" class="px-2 py-0.5 rounded bg-stone-100 text-[11px] font-medium hover:bg-stone-200">Hardware</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Full Name (Fixed on Cover)</label>
+            <input id="editNameInput" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Location</label>
+            <input id="editLocationInput" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Headline (Displayed on Cover)</label>
+          <input id="editHeadlineInput" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">About Bio</label>
+          <textarea id="editBioInput" rows="3" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button onclick="closeEditProfileModal()" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-muted hover:text-ink">Cancel</button>
+        <button onclick="saveProfileChanges()" class="px-5 py-2 rounded-xl bg-terracotta hover:bg-orange-800 text-white text-xs font-semibold shadow-sm">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HACKATHON REGISTRATION ==================== -->
+  <div id="hackathonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <h3 id="hackModalTitle" class="font-bold text-lg text-ink">Register for Hackathon</h3>
+        <button onclick="closeHackathonModal()" class="p-1.5 rounded-full hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <p id="hackModalSub" class="text-xs text-muted"></p>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Squad / Team Name</label>
+          <input id="hackTeamName" type="text" value="Team Astra" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Primary Track</label>
+          <select id="hackTrackSelect" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm text-ink">
+            <option>Open Innovation & Student Tools</option>
+            <option>AI & Developer Productivity</option>
+            <option>FinTech & Digital Bharat</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeHackathonModal()" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-muted">Cancel</button>
+        <button onclick="confirmHackathonRegistration()" class="px-5 py-2 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs font-semibold">Confirm Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-ink text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script>
+    // ==================== STATE & DATA ====================
+    const sectionOrder = ['home', 'internships', 'hackathons', 'learn', 'profile'];
+    const sectionLabels = {
+      home: 'Feed',
+      internships: 'Internships',
+      hackathons: 'Hackathons',
+      learn: 'Learn',
+      profile: 'Profile'
+    };
+
+    let currentSection = 'home';
+    let lastVisitedSection = 'home';
+
+    const sectionScrollPositions = {
+      home: 0,
+      internships: 0,
+      hackathons: 0,
+      learn: 0,
+      profile: 0
+    };
+
+    let currentSearchQuery = '';
+    let activeInternshipCategory = 'All';
+    let activeNotifFilter = 'all';
+    let selectedHackathonId = null;
+    let pendingPostImage = '';
+    let viewedPeerName = null;
+
+    // Network & Messaging state
+    let activeNetworkFilter = 'all';
+    let networkSearchQuery = '';
+    let activeChatPeerName = 'Aditya Tiwari';
+
+    // Tech World Radar state
+    let activeTechNewsFilter = 'all';
+    let activeNewsModalItemId = null;
+    let newsRotationOffset = 0;
+
+    // Learn Section State (Skills, Subject MCQs, AI Mock Interview)
+    let activeLearnMode = 'skills'; // 'skills' | 'mcq' | 'mock'
+    let activeCourseId = 'java';
+    let activeModuleIndex = 0;
+
+    let activeMcqSubjectId = 'java';
+    let activeMcqIndex = 0;
+    const mcqUserAnswers = {}; // key: `${subjectId}-${qIdx}` -> selectedOptionIndex
+
+    const skillCourses = [
+      {
+        id: 'java',
+        name: 'Java Programming',
+        subtitle: 'JDK, OOPs, Collections & Exception Handling',
+        badge: 'Core CS Track',
+        modules: [
+          {
+            title: 'Module 1: OOPs, Inheritance & Dynamic Polymorphism',
+            concept: 'In Java, runtime polymorphism lets a parent reference invoke overridden subclass methods based on the actual heap object. Combining interfaces with abstract classes keeps large codebases modular and testable.',
+            code: `interface Evaluatable {\n    int score();\n}\n\nclass HackathonBuild implements Evaluatable {\n    private final int innovation, execution;\n    HackathonBuild(int innovation, int execution) {\n        this.innovation = innovation;\n        this.execution = execution;\n    }\n    @Override\n    public int score() { return (innovation + execution) / 2; }\n}`,
+            done: true
+          },
+          {
+            title: 'Module 2: Java Collections (ArrayList vs HashMap)',
+            concept: 'HashMap stores key-value pairs in buckets using hashCode() and equals(), delivering average O(1) lookup time. Always override both equals() and hashCode() when using custom objects as keys.',
+            code: `import java.util.*;\n\nMap<String, Integer> leaderboard = new HashMap<>();\nleaderboard.put("Team Astra", 94);\nleaderboard.put("CodeCraft", 89);\n\nleaderboard.forEach((team, pts) ->\n    System.out.println(team + " -> " + pts + " pts"));`,
+            done: false
+          },
+          {
+            title: 'Module 3: Strings, Immutability & StringBuilder',
+            concept: 'Java Strings are immutable and cached in the String Constant Pool. Inside loops, use StringBuilder instead of "+" concatenation to avoid creating O(n²) temporary String objects.',
+            code: `StringBuilder sb = new StringBuilder("Intern");\nsb.append(" • ").append("Bharat 2026");\nSystem.out.println(sb.toString());`,
+            done: false
+          }
+        ]
+      },
+      {
+        id: 'python',
+        name: 'Python Development',
+        subtitle: 'Data Structures, Comprehensions & Scripting',
+        badge: 'AI & Scripting',
+        modules: [
+          {
+            title: 'Module 1: Pythonic Data Structures & Comprehensions',
+            concept: 'List and dictionary comprehensions express transformations concisely while running faster than manual append loops. Use sets when you need O(1) membership checks or automatic deduplication.',
+            code: `scores = [78, 92, 85, 92, 96]\nunique_top = sorted({s for s in scores if s >= 85}, reverse=True)\nprint("Top unique scores:", unique_top)`,
+            done: true
+          },
+          {
+            title: 'Module 2: Generators & Lazy Evaluation',
+            concept: 'Generator functions use the yield keyword to produce items on demand rather than allocating the entire sequence in memory—ideal for streaming logs or large datasets.',
+            code: `def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor sec in countdown(3):\n    print(f"T-{sec}s")`,
+            done: false
+          },
+          {
+            title: 'Module 3: Decorators & Clean Functions',
+            concept: 'A decorator wraps another function to add logging, timing, or validation behavior without modifying the original function body.',
+            code: `import time\n\ndef timer(fn):\n    def wrapper(*args, **kwargs):\n        t0 = time.time()\n        res = fn(*args, **kwargs)\n        print(f"Done in {time.time() - t0:.4f}s")\n        return res\n    return wrapper`,
+            done: false
+          }
+        ]
+      },
+      {
+        id: 'frontend',
+        name: 'Frontend Web & UI',
+        subtitle: 'Semantic HTML, Modern CSS & ES6+ JavaScript',
+        badge: 'Full-Stack UI',
+        modules: [
+          {
+            title: 'Module 1: CSS Grid vs Flexbox Layouts',
+            concept: 'Use CSS Grid for two-dimensional page structures (rows + columns) and Flexbox for one-dimensional alignment inside navigation pills, cards, and action button bars.',
+            code: `.dashboard-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n  gap: 1.25rem;\n}`,
+            done: false
+          },
+          {
+            title: 'Module 2: DOM Event Delegation & State Sync',
+            concept: 'Attaching a single listener on a parent container and checking event.target.closest() keeps dynamically rendered lists fast and leak-free.',
+            code: `document.querySelector('#taskList').addEventListener('click', (e) => {\n  const btn = e.target.closest('[data-action="toggle"]');\n  if (btn) btn.classList.toggle('completed');\n});`,
+            done: false
+          },
+          {
+            title: 'Module 3: Async/Await & Fetch API Error Handling',
+            concept: 'Always verify response.ok when using fetch(), since HTTP 404 or 500 responses do not reject the Promise automatically.',
+            code: `async function loadInternships(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);\n  return await res.json();\n}`,
+            done: false
+          }
+        ]
+      },
+      {
+        id: 'dsa',
+        name: 'Data Structures & Algo',
+        subtitle: 'Arrays, Hashing, Stacks & Sliding Window',
+        badge: 'Placement Prep',
+        modules: [
+          {
+            title: 'Module 1: Two-Pointer & Sliding Window Patterns',
+            concept: 'Sliding window converts nested O(n²) subarray scans into linear O(n) passes by expanding the right pointer and shrinking the left pointer when constraints break.',
+            code: `int maxSubarraySum(int[] arr, int k) {\n    int windowSum = 0, maxSum = 0;\n    for (int i = 0; i < arr.length; i++) {\n        windowSum += arr[i];\n        if (i >= k - 1) {\n            maxSum = Math.max(maxSum, windowSum);\n            windowSum -= arr[i - (k - 1)];\n        }\n    }\n    return maxSum;\n}`,
+            done: false
+          },
+          {
+            title: 'Module 2: Frequency Maps & Prefix Sums',
+            concept: 'Prefix sums paired with a HashMap allow O(1) range-sum queries and solve subarray-sum-equals-K problems in a single linear pass.',
+            code: `def subarray_sum(nums, k):\n    count, prefix = 0, 0\n    seen = {0: 1}\n    for x in nums:\n        prefix += x\n        count += seen.get(prefix - k, 0)\n        seen[prefix] = seen.get(prefix, 0) + 1\n    return count`,
+            done: false
+          },
+          {
+            title: 'Module 3: Stacks & Monotonic Queues',
+            concept: 'A monotonic stack maintains elements in sorted order to find the Next Greater Element for every item in an array in O(n) total time.',
+            code: `// Each index is pushed once and popped at most once -> O(n) time`,
+            done: false
+          }
+        ]
+      }
+    ];
+
+    const subjectMcqBank = {
+      java: {
+        name: 'Java Programming',
+        questions: [
+          {
+            q: 'Which mechanism allows Java to resolve an overridden method call at runtime rather than compile time?',
+            code: '',
+            options: [
+              'Static binding via method overloading',
+              'Dynamic method dispatch using the actual object type on the heap',
+              'Constructor chaining via this()',
+              'Operator overloading in java.lang.Object'
+            ],
+            answer: 1,
+            explanation: 'Java uses dynamic method dispatch at runtime to look up the overridden method implementation based on the actual object instance rather than the reference variable type.'
+          },
+          {
+            q: 'What will the following Java snippet print?',
+            code: `String s1 = "Intern";\nString s2 = new String("Intern");\nSystem.out.println((s1 == s2) + " " + s1.equals(s2));`,
+            options: [
+              'true true',
+              'false true',
+              'true false',
+              'false false'
+            ],
+            answer: 1,
+            explanation: 's1 points to the String Constant Pool literal while new String("Intern") allocates a separate heap object, so == is false, whereas .equals() compares character content and returns true.'
+          },
+          {
+            q: 'What is the average time complexity of HashMap.get(key) in Java 8+ when keys have well-distributed hash codes?',
+            code: '',
+            options: [
+              'O(n)',
+              'O(log n)',
+              'O(1)',
+              'O(n log n)'
+            ],
+            answer: 2,
+            explanation: 'With well-distributed hash codes, HashMap computes the bucket index in O(1) expected time (and falls back to balanced red-black trees in O(log n) under heavy collisions).'
+          },
+          {
+            q: 'Which keyword prevents a method in a parent class from being overridden by any subclass?',
+            code: '',
+            options: [
+              'static',
+              'abstract',
+              'final',
+              'volatile'
+            ],
+            answer: 2,
+            explanation: 'Marking a method as final prevents subclasses from overriding its implementation.'
+          }
+        ]
+      },
+      python: {
+        name: 'Python Development',
+        questions: [
+          {
+            q: 'Which Python built-in collection is immutable and can be used as a key inside a dictionary?',
+            code: '',
+            options: [
+              'list',
+              'set',
+              'tuple',
+              'dict'
+            ],
+            answer: 2,
+            explanation: 'Tuples are immutable and hashable (when containing hashable elements), making them valid dictionary keys unlike lists or sets.'
+          },
+          {
+            q: 'What is the primary advantage of a Python generator expression (x*x for x in range(10**6)) over a list comprehension?',
+            code: '',
+            options: [
+              'It sorts elements automatically in ascending order',
+              'It yields items lazily one at a time without storing the entire sequence in RAM',
+              'It runs across multiple CPU cores automatically',
+              'It allows indexing via [0] and [-1]'
+            ],
+            answer: 1,
+            explanation: 'Generators produce values lazily on each next() call, keeping memory usage O(1) regardless of sequence length.'
+          },
+          {
+            q: 'What does the following Python code output?',
+            code: `nums = [1, 2, 2, 3, 3, 3]\nprint(len(set(nums)))`,
+            options: [
+              '6',
+              '3',
+              '2',
+              'TypeError'
+            ],
+            answer: 1,
+            explanation: 'Converting a list to a set removes duplicate values, leaving {1, 2, 3}, whose length is 3.'
+          },
+          {
+            q: 'What is the average time complexity of checking `x in my_set` for a Python set?',
+            code: '',
+            options: [
+              'O(1)',
+              'O(n)',
+              'O(log n)',
+              'O(n²)'
+            ],
+            answer: 0,
+            explanation: 'Python sets are backed by hash tables, providing O(1) average-case membership lookup.'
+          }
+        ]
+      },
+      frontend: {
+        name: 'Frontend Web & UI',
+        questions: [
+          {
+            q: 'When should you prefer CSS Grid over CSS Flexbox?',
+            code: '',
+            options: [
+              'When aligning icons inside a single-row button',
+              'When controlling both rows and columns simultaneously in a 2D layout',
+              'When styling text font weights',
+              'Only when JavaScript is disabled'
+            ],
+            answer: 1,
+            explanation: 'CSS Grid is designed for two-dimensional layouts (rows and columns together), while Flexbox excels at one-dimensional alignment along a single axis.'
+          },
+          {
+            q: 'Why does `fetch(url)` NOT enter a `catch` block when the server responds with HTTP 404 Not Found?',
+            code: '',
+            options: [
+              '404 is treated as a syntax error',
+              'fetch() only rejects on network failures; HTTP error statuses set response.ok to false',
+              'fetch() automatically retries 404 responses forever',
+              'Promises cannot catch numbers'
+            ],
+            answer: 1,
+            explanation: 'The Fetch API resolves the Promise for any completed HTTP response; you must explicitly check `if (!response.ok)` to handle 4xx/5xx responses.'
+          },
+          {
+            q: 'What is event delegation in JavaScript?',
+            code: '',
+            options: [
+              'Attaching one event listener to a parent container to handle events bubbling from child elements',
+              'Preventing all browser default events with preventDefault()',
+              'Running DOM updates inside a Web Worker',
+              'Cloning event listeners onto every list item'
+            ],
+            answer: 0,
+            explanation: 'Event delegation leverages event bubbling so a single parent listener handles clicks on current and future child nodes efficiently.'
+          }
+        ]
+      },
+      dsa: {
+        name: 'Data Structures & Algo',
+        questions: [
+          {
+            q: 'Which data structure is best suited for finding the Next Greater Element for every item in an array in O(n) time?',
+            code: '',
+            options: [
+              'Min-Heap',
+              'Monotonic Stack',
+              'Doubly Linked List',
+              'Binary Search Tree'
+            ],
+            answer: 1,
+            explanation: 'A monotonic decreasing stack pushes and pops each array index at most once, solving Next Greater Element in O(n) time.'
+          },
+          {
+            q: 'What is the worst-case time complexity of Binary Search on a sorted array of size n?',
+            code: '',
+            options: [
+              'O(1)',
+              'O(log n)',
+              'O(n)',
+              'O(n log n)'
+            ],
+            answer: 1,
+            explanation: 'Binary search halves the remaining search space on every comparison, taking at most ⌊log₂(n)⌋ + 1 steps.'
+          },
+          {
+            q: 'Which technique optimizes finding the maximum sum of any contiguous subarray of fixed size k from O(n·k) to O(n)?',
+            code: '',
+            options: [
+              'Backtracking',
+              'Fixed-size Sliding Window',
+              'Topological Sort',
+              'Bellman-Ford'
+            ],
+            answer: 1,
+            explanation: 'By adding the incoming element and subtracting the outgoing element as the window slides by 1, each step takes O(1) time for O(n) total.'
+          }
+        ]
+      }
+    };
+
+    const techWorldBulletins = [
+      {
+        id: 't1',
+        category: 'opportunities',
+        badge: 'Big Tech Hiring',
+        badgeStyle: 'bg-teal-50 text-forest border-teal-200',
+        title: 'Microsoft & NVIDIA Open Summer 2027 SWE Internships',
+        subtitle: 'Cloud, AI/ML & Fullstack student roles now accepting apps',
+        source: 'Global Student Hiring Radar • Dec 2026',
+        summary: 'Microsoft and NVIDIA have opened Summer 2027 university engineering internships across Cloud Backend, AI/ML Systems, and Full-Stack Web platforms for undergraduate students.',
+        takeaway: 'Highlight shipped projects in Java, Python, or C++ and apply early with a concise 1-page resume.',
+        actionLabel: 'Browse Internships',
+        actionSection: 'internships',
+        saved: false
+      },
+      {
+        id: 't2',
+        category: 'scholarships',
+        badge: 'Student Grant',
+        badgeStyle: 'bg-amber-50 text-terracotta border-amber-200',
+        title: 'GitHub Student Developer Pack + $100 Azure Credits',
+        subtitle: 'Free Copilot Student, JetBrains IDEs & cloud credits',
+        source: 'GitHub Education • Verified Dec 2026',
+        summary: 'Enrolled B.Tech and diploma students aged 13+ can verify their college ID or academic email to unlock GitHub Pro, Copilot Student AI completions, JetBrains tools, and $100 Microsoft Azure student credits without a credit card.',
+        takeaway: 'Use your PWIOI enrollment ID or student email to activate free cloud hosting for hackathon demos.',
+        actionLabel: 'Practice Tech Round',
+        actionSection: 'learn',
+        saved: false
+      },
+      {
+        id: 't3',
+        category: 'innovation',
+        badge: 'AI Breakthrough',
+        badgeStyle: 'bg-sky-50 text-sky-700 border-sky-200',
+        title: '10× Faster Transformer Inference & Sovereign LLMs',
+        subtitle: 'New model conversion cuts GPU memory & latency',
+        source: 'AI Systems Digest • Dec 5, 2026',
+        summary: 'Researchers unveiled new transformer architecture and model conversion techniques accelerating LLM inference up to 10× with reduced GPU memory overhead, alongside private enterprise multi-LLM orchestrators.',
+        takeaway: 'Efficient local inference and quantized models are becoming top skills for AI engineering internships.',
+        actionLabel: 'Explore AI Hackathons',
+        actionSection: 'hackathons',
+        saved: false
+      },
+      {
+        id: 't4',
+        category: 'scholarships',
+        badge: 'Fellowship',
+        badgeStyle: 'bg-amber-50 text-terracotta border-amber-200',
+        title: 'Google CS Research Mentorship & Underclassmen Grants',
+        subtitle: '1st & 2nd year fellowships + conference travel awards',
+        source: 'Global CS Scholarships • Dec 2026',
+        summary: 'Early-career research mentorships, freshman/sophomore exploratory programs, and international conference travel grants are opening winter cohorts for undergraduate computer science builders.',
+        takeaway: 'First-year students with 2+ solid GitHub builds stand out strongly in exploratory cohort selections.',
+        actionLabel: 'View My Portfolio',
+        actionSection: 'profile',
+        saved: false
+      },
+      {
+        id: 't5',
+        category: 'innovation',
+        badge: 'Cyber & Agents',
+        badgeStyle: 'bg-sky-50 text-sky-700 border-sky-200',
+        title: 'Autonomous AI Agent Guardrails & Embodied Robotics',
+        subtitle: 'Security sandboxing & robotics training data surge',
+        source: 'Tech Frontier Brief • Dec 5, 2026',
+        summary: 'As autonomous coding and workflow agents scale across enterprises, cybersecurity teams are prioritizing permission sandboxing, while embodied AI and robotics training datasets enter multi-million-dollar commercial deployments.',
+        takeaway: 'Building safe tool-calling guardrails into your hackathon AI agents is a major differentiator for judges.',
+        actionLabel: 'Join Build Sprint',
+        actionSection: 'hackathons',
+        saved: false
+      },
+      {
+        id: 't6',
+        category: 'opportunities',
+        badge: 'Campus Sprint',
+        badgeStyle: 'bg-teal-50 text-forest border-teal-200',
+        title: "Odoo × FLUX Lucknow Hackathon '26 Finals",
+        subtitle: '420+ student squads registered • Finals Dec 18',
+        source: 'Campus Innovation Desk • Lucknow',
+        summary: 'Over 420 student engineering squads have registered for the Odoo × FLUX Lucknow Hackathon. Finalists will pitch live working prototypes to industry mentors on December 18–19.',
+        takeaway: 'Ensure your team GitHub repository and live deployment link are polished before the final showcase.',
+        actionLabel: 'Open Hackathons',
+        actionSection: 'hackathons',
+        saved: false
+      }
+    ];
+
+    const defaultAvatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+    const defaultCover = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80';
+
+    const defaultProfileData = {
+      name: 'Sahadeb Das',
+      headline: '1st Year B.Tech CSE • PW Institute of Innovation (PWIOI), Lucknow • Java, Python & Full-Stack Builder',
+      location: 'Lucknow, Uttar Pradesh (From Durgapur, WB)',
+      batch: 'Batch of 2026–2030 • Computer Science & AI',
+      bio: 'Passionate first-year Computer Science undergraduate building practical web platforms, solving algorithmic problems in Java & Python, and participating in national hackathons.',
+      avatar: defaultAvatar,
+      cover: defaultCover,
+      skills: ['Java (JDK & OOPs)', 'Python', 'HTML5 & Tailwind CSS', 'JavaScript (ES6+)', 'Data Structures', 'Git & GitHub'],
+      projects: [
+        { tag: 'Web Platform', tagColor: 'text-terracotta', year: '2026', title: 'Intern — Student Career Hub', desc: 'Unified achievement feed, hackathon registration portal, and timed mock interview arena for college students.' },
+        { tag: 'Hackathon Build', tagColor: 'text-forest', year: "Lucknow '26", title: 'Odoo × FLUX Workflow Automator', desc: 'Built and submitted a collaborative campus resource tracker during the Odoo × FLUX Lucknow Hackathon.' }
+      ]
+    };
+
+    let savedProfile = null;
+    try {
+      savedProfile = JSON.parse(localStorage.getItem('intern_profile_v1'));
+    } catch (e) {
+      savedProfile = null;
+    }
+
+    let profileData = {
+      ...defaultProfileData,
+      ...(savedProfile || {}),
+      skills: Array.isArray(savedProfile?.skills) ? savedProfile.skills : defaultProfileData.skills,
+      projects: Array.isArray(savedProfile?.projects) ? savedProfile.projects : defaultProfileData.projects
+    };
+
+    const studentProfilesDirectory = {
+      'Aarav Sharma': {
+        name: 'Aarav Sharma',
+        headline: '2nd Year CSE • IIT Kanpur • Building Distributed Systems',
+        location: 'Kanpur, Uttar Pradesh',
+        batch: 'Batch of 2025–2029 • Computer Science & Engineering',
+        bio: 'Systems programming enthusiast, 1st Runner-Up at Smart Campus Buildathon 2026, and backend builder exploring distributed consensus and offline-first web tools.',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
+        connected: false,
+        skills: ['Java Spring Boot', 'React', 'Distributed Systems', 'PostgreSQL', 'Docker', 'C++'],
+        projects: [
+          { tag: 'Buildathon Winner', tagColor: 'text-terracotta', year: '2026', title: 'Offline-First Lab Queue & Attendance', desc: 'Built in 36 hours at Smart Campus Buildathon with conflict-free local sync for campus labs.' },
+          { tag: 'Systems Project', tagColor: 'text-forest', year: '2025', title: 'RaftKV Mini Storage Engine', desc: 'Fault-tolerant key-value store written in Java with leader election and log replication.' }
+        ]
+      },
+      'Ananya Verma': {
+        name: 'Ananya Verma',
+        headline: 'Product Design Intern • Bengaluru • Design Systems',
+        location: 'Bengaluru, Karnataka',
+        batch: 'Batch of 2024–2028 • B.Des & Human-Computer Interaction',
+        bio: 'Product designer focused on clean editorial interfaces, accessible component libraries, and user research for student fintech products.',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+        connected: true,
+        skills: ['Figma', 'Design Systems', 'Editorial UI', 'User Interviews', 'HTML/CSS', 'Prototyping'],
+        projects: [
+          { tag: 'Internship Capstone', tagColor: 'text-terracotta', year: '2026', title: 'FinStack Student Wallet UI Kit', desc: 'Designed a 45-component accessible design system adopted across mobile and web onboarding.' },
+          { tag: 'Case Study', tagColor: 'text-forest', year: '2025', title: 'Campus Mess & Split Tracker', desc: 'Redesigned expense splitting flows based on 20+ student usability sessions.' }
+        ]
+      },
+      'Rohan Kulkarni': {
+        name: 'Rohan Kulkarni',
+        headline: 'B.Tech AI & DS • Pune • Open Source Contributor',
+        location: 'Pune, Maharashtra',
+        batch: 'Batch of 2025–2029 • Artificial Intelligence & Data Science',
+        bio: 'Open-source Java and Python contributor mentoring first-year students on making their first pull requests and writing clean unit tests.',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80',
+        connected: false,
+        skills: ['Java CLI', 'Python', 'JUnit 5', 'Git & GitHub Actions', 'Data Structures', 'Linux'],
+        projects: [
+          { tag: 'Open Source', tagColor: 'text-terracotta', year: '2026', title: 'JParse-CLI Contributors Guide & Core', desc: 'Authored 5 merged PRs improving flag validation and test coverage for a Java CLI parser.' },
+          { tag: 'Developer Tool', tagColor: 'text-forest', year: '2025', title: 'FirstPR Issue Finder', desc: 'Python script that curates beginner-friendly GitHub issues across Indian student repos.' }
+        ]
+      },
+      'Kabir Mehta': {
+        name: 'Kabir Mehta',
+        headline: '2nd Year CSE • IIIT Hyderabad • Competitive Programmer',
+        location: 'Hyderabad, Telangana',
+        batch: 'Batch of 2025–2029 • Computer Science & Engineering',
+        bio: 'Algorithmic problem solver and systems builder exploring compilers, graph algorithms, and high-throughput web backends.',
+        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
+        connected: false,
+        skills: ['C++', 'Java', 'Algorithms', 'Node.js', 'Redis', 'Linux'],
+        projects: [
+          { tag: 'Competitive Tools', tagColor: 'text-terracotta', year: '2026', title: 'AlgoVisualizer Studio', desc: 'Interactive step-by-step shortest path and network flow visualizer for college DSA clubs.' }
+        ]
+      },
+      'Sneha Chatterjee': {
+        name: 'Sneha Chatterjee',
+        headline: '1st Year CS & AI • Kolkata • ML & Frontend Builder',
+        location: 'Kolkata, West Bengal',
+        batch: 'Batch of 2026–2030 • Computer Science & AI',
+        bio: 'First-year CS & AI undergraduate building lightweight web apps in Python and React and participating in student hackathons.',
+        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+        connected: false,
+        skills: ['Python', 'React', 'Tailwind CSS', 'NumPy', 'Git'],
+        projects: [
+          { tag: 'AI & Web', tagColor: 'text-forest', year: '2026', title: 'NotesSummarizer Campus', desc: 'Converts lecture PDFs into structured revision flashcards for first-year engineering courses.' }
+        ]
+      },
+      'Aditya Tiwari': {
+        name: 'Aditya Tiwari',
+        headline: 'AWS Cloud Captain • Lucknow • Cloud & DevOps Builder',
+        location: 'Lucknow, Uttar Pradesh',
+        batch: 'Batch of 2024–2028 • Computer Science & Cloud Computing',
+        bio: 'Helping campus builders deploy full-stack hackathon projects on AWS with automated CI/CD pipelines and serverless backends.',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80',
+        connected: true,
+        skills: ['AWS', 'Docker', 'Node.js', 'CI/CD', 'Python', 'Terraform'],
+        projects: [
+          { tag: 'Cloud Infra', tagColor: 'text-terracotta', year: '2026', title: 'HackDeploy One-Click', desc: 'Zero-config container deployment template used by 30+ student teams at Lucknow hackathons.' }
+        ]
+      }
+    };
+
+    let peerSuggestions = [
+      { id: 1, name: 'Kabir Mehta', role: '2nd Year CSE • IIIT Hyderabad', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80', connected: false, online: true },
+      { id: 2, name: 'Sneha Chatterjee', role: '1st Year CS & AI • Kolkata', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80', connected: false, online: true },
+      { id: 3, name: 'Aditya Tiwari', role: 'AWS Cloud Captain • Lucknow', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80', connected: true, online: true }
+    ];
+
+    const defaultConversations = {
+      'Aditya Tiwari': {
+        unread: true,
+        messages: [
+          { sender: 'peer', text: 'Hey Sahadeb! Saw your Odoo × FLUX Lucknow repo—super clean UI.', time: '10:15 AM' },
+          { sender: 'me', text: 'Thanks Aditya! Are you joining the AWS Cloud Sprint next month?', time: '10:18 AM' },
+          { sender: 'peer', text: 'Yes! Let me know if you want to collaborate on the backend deployment.', time: '10:22 AM' }
+        ]
+      },
+      'Kabir Mehta': {
+        unread: false,
+        messages: [
+          { sender: 'peer', text: 'Hi! Always happy to discuss graph algorithms or Java DSA prep.', time: 'Yesterday' }
+        ]
+      },
+      'Sneha Chatterjee': {
+        unread: false,
+        messages: [
+          { sender: 'peer', text: 'Hey! Fellow 1st-year CS & AI student here—would love to connect!', time: '2d ago' }
+        ]
+      }
+    };
+
+    let savedChats = null;
+    try {
+      savedChats = JSON.parse(localStorage.getItem('intern_chats_v1'));
+    } catch (e) {
+      savedChats = null;
+    }
+    let conversations = savedChats || defaultConversations;
+
+    function persistChats() {
+      try {
+        localStorage.setItem('intern_chats_v1', JSON.stringify(conversations));
+      } catch (e) {}
+    }
+
+    let posts = [
+      {
+        id: 1,
+        timestamp: 300,
+        author: 'Aarav Sharma',
+        connection: '2nd',
+        role: '2nd Year CSE • IIT Kanpur • Building Distributed Systems',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+        time: '2h',
+        tag: '🏆 Hackathon Win',
+        milestoneBanner: 'Celebrated winning 1st Runner-Up at Smart Campus Buildathon 2026',
+        content: 'Thrilled to share that our 3-member student squad secured 1st Runner-Up at the Smart Campus Buildathon! Built an offline-first lab queue & attendance tracker in 36 hours using Java Spring Boot and React. Grateful to our mentors and teammates for pulling an all-nighter to ship the live demo. #HackathonWin #BuildInPublic #StudentDevs',
+        image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80',
+        likes: 128,
+        liked: false,
+        reposts: 14,
+        showComments: false,
+        commentsList: [
+          { author: 'Priya Nair', role: '3rd Year IT • NIT Trichy', text: 'Huge congratulations Aarav! The offline sync architecture sounds super clean.' },
+          { author: 'Devansh Gupta', role: '1st Year CSE • PWIOI', text: 'Inspiring stuff! Would love to check out your GitHub repo.' }
+        ]
+      },
+      {
+        id: 2,
+        timestamp: 200,
+        author: 'Ananya Verma',
+        connection: '1st',
+        role: 'Product Design Intern • Bengaluru • Design Systems',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+        time: '5h',
+        tag: '💼 Internship Offer',
+        milestoneBanner: 'Completed Summer Product Design Internship at FinStack',
+        content: 'Just wrapped up my 8-week summer product design internship! Three lessons every student builder should keep in mind:\n1. Clear typography beats flashy gradients.\n2. Talk to 5 real student users before writing code.\n3. Document your design decisions clearly for engineering handoff. #Internship #ProductDesign #UIUX',
+        image: '',
+        likes: 94,
+        liked: true,
+        reposts: 9,
+        showComments: false,
+        commentsList: [
+          { author: 'Rohan Kulkarni', role: 'B.Tech AI & DS • Pune', text: 'Point #2 is gold—user interviews saved our hackathon project last month.' }
+        ]
+      },
+      {
+        id: 3,
+        timestamp: 100,
+        author: 'Rohan Kulkarni',
+        connection: '2nd',
+        role: 'B.Tech AI & DS • Pune • Open Source Contributor',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+        time: '1d',
+        tag: '💻 Open Source',
+        milestoneBanner: '',
+        content: 'Merged my 5th pull request into an open-source Java CLI parser today! If you are in your first year and intimidated by large repositories, start by fixing documentation typos and writing unit tests. Happy to review beginner PRs this weekend. #OpenSource #Java #FirstYearDevs',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+        likes: 76,
+        liked: false,
+        reposts: 6,
+        showComments: false,
+        commentsList: []
+      }
+    ];
+
+    const internships = [
+      { id: 101, title: 'Frontend Engineering Intern', company: 'Razorpay', location: 'Remote / Bengaluru', stipend: '₹35,000 / mo', duration: '3 Months', category: 'Remote', tags: ['JavaScript', 'React', 'Tailwind'], applied: false },
+      { id: 102, title: 'Software Development Intern (Java)', company: 'Zoho Corp', location: 'Chennai (On-site)', stipend: '₹25,000 / mo', duration: '6 Months', category: 'Engineering', tags: ['Java', 'OOPs', 'SQL'], applied: false },
+      { id: 103, title: 'Product & UI/UX Design Intern', company: 'CRED', location: 'Bengaluru', stipend: '₹40,000 / mo', duration: '3 Months', category: 'Design', tags: ['Figma', 'Editorial UI', 'Prototyping'], applied: false },
+      { id: 104, title: 'Python Automation & Data Intern', company: 'Postman', location: 'Remote', stipend: '₹30,000 / mo', duration: '4 Months', category: 'Remote', tags: ['Python', 'APIs', 'Jupyter'], applied: false },
+      { id: 105, title: 'Full-Stack Web Developer Intern', company: 'PhysicsWallah Tech', location: 'Noida / Hybrid', stipend: '₹22,000 / mo', duration: '3 Months', category: 'Engineering', tags: ['HTML/CSS', 'Node.js', 'MongoDB'], applied: false },
+      { id: 106, title: 'Design Systems Intern', company: 'BrowserStack', location: 'Remote', stipend: '₹32,000 / mo', duration: '3 Months', category: 'Design', tags: ['Design Tokens', 'Accessibility', 'CSS'], applied: false }
+    ];
+
+    const hackathons = [
+      { id: 201, name: "Odoo × FLUX Lucknow Hackathon '26", organizer: 'PWIOI & Odoo Community', date: 'Dec 18–19, 2026', mode: 'In-Person • Lucknow', prize: '₹1,50,000 Pool', registered: true, team: 'Team Astra' },
+      { id: 202, name: 'BharatBuild National Student Hack', organizer: 'Unstop × DevClub India', date: 'Jan 10–12, 2027', mode: 'Online + Grand Finale', prize: '₹3,00,000 Pool', registered: true, team: 'CodeCraft' },
+      { id: 203, name: 'AWS Student Cloud & GenAI Sprint', organizer: 'AWS Builder Community', date: 'Jan 24, 2027', mode: 'Hybrid • Bengaluru', prize: '₹2,00,000 + Credits', registered: false, team: '' },
+      { id: 204, name: 'FinTech & Campus Payments Hack', organizer: 'NPCI Student Innovation', date: 'Feb 06–07, 2027', mode: 'Online', prize: '₹2,50,000 Pool', registered: false, team: '' }
+    ];
+
+    const interviewTracks = [
+      {
+        id: 'java',
+        name: 'Java & OOPs Core',
+        level: 'Beginner–Intermediate',
+        questions: [
+          {
+            q: 'Explain the difference between method overloading and method overriding in Java, and how runtime polymorphism resolves overridden methods.',
+            ideal: 'Method overloading occurs within the same class with different parameter lists (compile-time polymorphism). Method overriding occurs in a subclass with the exact same method signature and is resolved at runtime via dynamic method dispatch based on the actual object type.'
+          },
+          {
+            q: 'Why are Strings immutable in Java, and how does the String Constant Pool optimize memory?',
+            ideal: 'Strings are immutable for security, thread safety, hashcode caching, and memory efficiency. The String Constant Pool in the heap reuses identical string literals instead of allocating duplicate objects.'
+          },
+          {
+            q: 'When would you choose an ArrayList over a LinkedList in Java?',
+            ideal: 'Choose ArrayList when you need fast O(1) random index access and cache-friendly iteration. LinkedList uses extra node pointer memory and is only preferable when frequent insertions/deletions occur at already-located iterator positions.'
+          }
+        ]
+      },
+      {
+        id: 'frontend',
+        name: 'Frontend & Web UI',
+        level: 'Practical Web',
+        questions: [
+          {
+            q: 'How do CSS Flexbox and CSS Grid differ, and when should you combine both in a responsive layout?',
+            ideal: 'Flexbox is one-dimensional (row or column alignment), whereas CSS Grid is two-dimensional (simultaneous rows and columns). Combine Grid for overall page skeletons and Flexbox for inner navbar items, badges, and button rows.'
+          },
+          {
+            q: 'What is event delegation in JavaScript and why does it improve performance on dynamic lists?',
+            ideal: 'Event delegation attaches a single event listener to a parent container and uses event.target bubbling to handle clicks on dynamically added child elements, reducing memory overhead.'
+          },
+          {
+            q: 'Explain the difference between localStorage, sessionStorage, and HTTP cookies.',
+            ideal: 'localStorage persists across browser restarts (~5MB), sessionStorage clears when the tab closes, and cookies are small (~4KB) key-value pairs sent automatically with HTTP requests.'
+          }
+        ]
+      },
+      {
+        id: 'python',
+        name: 'Python & Problem Solving',
+        level: 'Core Logic',
+        questions: [
+          {
+            q: 'Explain the difference between a Python list, tuple, and set in terms of mutability and lookup speed.',
+            ideal: 'Lists are mutable ordered sequences (O(n) lookup). Tuples are immutable ordered sequences usable as dictionary keys. Sets are unordered collections of unique hashable elements with average O(1) lookup.'
+          },
+          {
+            q: 'What are list comprehensions and generator expressions, and how do they differ in memory usage?',
+            ideal: 'List comprehensions build the entire list in memory immediately, while generator expressions yield items lazily one at a time, saving memory on large datasets.'
+          },
+          {
+            q: 'How does Python manage memory using reference counting and garbage collection?',
+            ideal: 'Python tracks how many references point to each object and frees it immediately when the count hits zero, supplemented by a cyclic garbage collector for reference cycles.'
+          }
+        ]
+      },
+      {
+        id: 'hr',
+        name: 'Behavioral & Pitch',
+        level: 'Internship Ready',
+        questions: [
+          {
+            q: 'Tell me about a project you built from scratch and one technical bottleneck you overcame.',
+            ideal: 'Use the STAR framework: define the goal of your app, explain the specific bottleneck (such as state sync or responsive layout), describe the exact fix you engineered, and share the measurable outcome.'
+          },
+          {
+            q: 'How do you balance college coursework, hackathons, and self-paced skill building?',
+            ideal: 'Highlight structured weekly blocks, applying classroom concepts (like OOPs or data structures) directly inside hackathon builds, and consistent daily practice.'
+          },
+          {
+            q: 'Why should our engineering team select a first-year student for this internship?',
+            ideal: 'Emphasize high learning velocity, shipped proof-of-work projects, strong fundamentals, and eagerness to take ownership of real product features.'
+          }
+        ]
+      }
+    ];
+
+    let notifications = [
+      { id: 1, category: 'hackathons', title: "Odoo × FLUX Lucknow Hackathon '26", desc: 'Your team repository submission has been verified by the organizing desk.', time: '18 mins ago', unread: true, target: 'hackathons' },
+      { id: 2, category: 'internships', title: 'Razorpay Campus Hiring', desc: 'Your profile matched 96% with Frontend Engineering Intern requirements.', time: '2 hours ago', unread: true, target: 'internships' },
+      { id: 3, category: 'peers', title: 'Aarav Sharma appreciated your milestone', desc: '“Clean UI work on the student career hub!”', time: '5 hours ago', unread: true, target: 'home' },
+      { id: 4, category: 'hackathons', title: 'BharatBuild National Student Hack', desc: 'Problem statements unlock this Friday at 6:00 PM IST.', time: '1 day ago', unread: false, target: 'hackathons' }
+    ];
+
+    let currentTrack = interviewTracks[0];
+    let currentQIndex = 0;
+    let timerSeconds = 120;
+    let timerInterval = null;
+    let completedMocks = 4;
+
+    // ==================== LEARN SECTION: SKILLS, MCQs & AI MOCK INTERVIEW ====================
+    function switchLearnMode(mode) {
+      activeLearnMode = mode;
+      ['skills', 'mcq', 'mock'].forEach(m => {
+        const subEl = document.getElementById(`learnSub-${m}`);
+        const btnEl = document.getElementById(`learnModeBtn-${m}`);
+        const isActive = m === mode;
+        subEl.classList.toggle('hidden', !isActive);
+        btnEl.className = isActive
+          ? 'learn-mode-btn px-4 py-2 rounded-xl text-xs font-bold bg-ink text-white flex items-center gap-1.5 transition'
+          : 'learn-mode-btn px-4 py-2 rounded-xl text-xs font-bold text-muted hover:text-ink flex items-center gap-1.5 transition';
+      });
+
+      if (mode === 'skills') renderSkillCourses();
+      if (mode === 'mcq') renderMcqArena();
+      if (mode === 'mock') {
+        renderLearnTracks();
+        loadArenaQuestion();
+      }
+      lucide.createIcons();
+    }
+
+    function renderSkillCourses() {
+      const grid = document.getElementById('skillCoursesGrid');
+      const filtered = skillCourses.filter(c =>
+        !currentSearchQuery ||
+        c.name.toLowerCase().includes(currentSearchQuery) ||
+        c.subtitle.toLowerCase().includes(currentSearchQuery)
+      );
+
+      grid.innerHTML = filtered.map(course => {
+        const isActive = course.id === activeCourseId;
+        const doneCount = course.modules.filter(m => m.done).length;
+        const pct = Math.round((doneCount / course.modules.length) * 100);
+
+        return `
+          <div onclick="selectSkillCourse('${course.id}')" class="editorial-card rounded-2xl p-4 cursor-pointer transition flex flex-col justify-between ${isActive ? 'ring-2 ring-terracotta bg-amber-50/25' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-terracotta' : 'text-forest'}">${course.badge}</span>
+                <span class="text-[11px] font-bold text-ink">${pct}%</span>
+              </div>
+              <h3 class="font-bold text-sm text-ink mt-1">${course.name}</h3>
+              <p class="text-xs text-muted mt-1 line-clamp-2">${course.subtitle}</p>
+            </div>
+            <div class="mt-3">
+              <div class="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
+                <div class="h-full bg-forest transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px]">
+                <span class="text-muted">${doneCount}/${course.modules.length} modules</span>
+                <button type="button" onclick="event.stopPropagation(); openSubjectMcqDirect('${course.id}')" class="font-bold text-terracotta hover:underline">Practice MCQ →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderActiveCourseLesson();
+    }
+
+    function selectSkillCourse(courseId) {
+      activeCourseId = courseId;
+      activeModuleIndex = 0;
+      renderSkillCourses();
+    }
+
+    function selectCourseModule(idx) {
+      activeModuleIndex = idx;
+      renderActiveCourseLesson();
+    }
+
+    function renderActiveCourseLesson() {
+      const course = skillCourses.find(c => c.id === activeCourseId) || skillCourses[0];
+      const mod = course.modules[activeModuleIndex] || course.modules[0];
+      const doneCount = course.modules.filter(m => m.done).length;
+
+      document.getElementById('courseBadge').textContent = course.name;
+      document.getElementById('courseProgressPill').textContent = `${doneCount} of ${course.modules.length} modules completed`;
+      document.getElementById('courseModuleTitle').textContent = mod.title;
+      document.getElementById('jumpMcqBtnLabel').textContent = `Practice ${course.name.split(' ')[0]} MCQs`;
+      document.getElementById('courseLessonConcept').textContent = mod.concept;
+      document.getElementById('courseLessonCode').textContent = mod.code;
+
+      const doneBtn = document.getElementById('markModuleDoneBtn');
+      doneBtn.innerHTML = mod.done
+        ? `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Completed ✓</span>`
+        : `<i data-lucide="circle" class="w-4 h-4"></i><span>Mark Module Complete</span>`;
+      doneBtn.className = mod.done
+        ? 'px-4 py-2.5 rounded-xl bg-teal-50 text-forest border border-teal-200 text-xs font-semibold transition flex items-center gap-1.5'
+        : 'px-4 py-2.5 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs font-semibold transition flex items-center gap-1.5';
+
+      document.getElementById('courseModulesList').innerHTML = course.modules.map((m, idx) => {
+        const selected = idx === activeModuleIndex;
+        return `
+          <button onclick="selectCourseModule(${idx})" class="w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 ${selected ? 'bg-amber-50/60 border-terracotta/50 text-ink font-bold' : 'bg-stone-50/70 border-stone-200/70 text-stone-700 hover:bg-white'}">
+            <span class="text-xs leading-snug">${m.title}</span>
+            <i data-lucide="${m.done ? 'check-circle-2' : 'play-circle'}" class="w-4 h-4 shrink-0 mt-0.5 ${m.done ? 'text-forest' : 'text-stone-400'}"></i>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleCurrentModuleDone() {
+      const course = skillCourses.find(c => c.id === activeCourseId);
+      if (!course) return;
+      const mod = course.modules[activeModuleIndex];
+      mod.done = !mod.done;
+      renderSkillCourses();
+      if (mod.done) showToast(`Completed ${mod.title}`);
+    }
+
+    function nextCourseModule() {
+      const course = skillCourses.find(c => c.id === activeCourseId);
+      if (!course) return;
+      activeModuleIndex = (activeModuleIndex + 1) % course.modules.length;
+      renderActiveCourseLesson();
+    }
+
+    function copyLessonCode() {
+      const code = document.getElementById('courseLessonCode').textContent;
+      navigator.clipboard?.writeText(code);
+      showToast('Code snippet copied to clipboard');
+    }
+
+    function jumpToSubjectMcq() {
+      openSubjectMcqDirect(activeCourseId);
+    }
+
+    function openSubjectMcqDirect(subjectId) {
+      activeMcqSubjectId = subjectMcqBank[subjectId] ? subjectId : 'java';
+      activeMcqIndex = 0;
+      switchLearnMode('mcq');
+    }
+
+    // Subject MCQ Practice Logic
+    function selectMcqSubject(subjectId) {
+      activeMcqSubjectId = subjectId;
+      activeMcqIndex = 0;
+      renderMcqArena();
+    }
+
+    function resetSubjectMcq() {
+      const bank = subjectMcqBank[activeMcqSubjectId];
+      if (!bank) return;
+      bank.questions.forEach((_, idx) => {
+        delete mcqUserAnswers[`${activeMcqSubjectId}-${idx}`];
+      });
+      activeMcqIndex = 0;
+      renderMcqArena();
+      showToast(`Reset ${bank.name} practice quiz`);
+    }
+
+    function renderMcqArena() {
+      const tabsContainer = document.getElementById('mcqSubjectTabs');
+      tabsContainer.innerHTML = Object.entries(subjectMcqBank).map(([key, val]) => {
+        const active = key === activeMcqSubjectId;
+        return `
+          <button onclick="selectMcqSubject('${key}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-forest text-white shadow-xs' : 'bg-white border border-stone-200 text-muted hover:text-ink'}">
+            ${val.name}
+          </button>
+        `;
+      }).join('');
+
+      const bank = subjectMcqBank[activeMcqSubjectId];
+      const questions = bank.questions;
+      const qObj = questions[activeMcqIndex];
+
+      // Calculate score for current subject
+      let attempted = 0;
+      let correct = 0;
+      questions.forEach((item, idx) => {
+        const chosen = mcqUserAnswers[`${activeMcqSubjectId}-${idx}`];
+        if (chosen !== undefined) {
+          attempted++;
+          if (chosen === item.answer) correct++;
+        }
+      });
+
+      document.getElementById('mcqScoreText').textContent = `${correct} / ${attempted} answered`;
+      document.getElementById('mcqSubjectBadge').textContent = `${bank.name} • Practice MCQ`;
+      document.getElementById('mcqProgressLabel').textContent = `Question ${activeMcqIndex + 1} of ${questions.length}`;
+      document.getElementById('mcqQuestionText').textContent = qObj.q;
+
+      const codeEl = document.getElementById('mcqCodeBlock');
+      if (qObj.code) {
+        codeEl.textContent = qObj.code;
+        codeEl.classList.remove('hidden');
+      } else {
+        codeEl.classList.add('hidden');
+      }
+
+      const chosenOpt = mcqUserAnswers[`${activeMcqSubjectId}-${activeMcqIndex}`];
+      const hasAnswered = chosenOpt !== undefined;
+
+      document.getElementById('mcqOptionsList').innerHTML = qObj.options.map((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        let style = 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-ink';
+        let statusIcon = '';
+
+        if (hasAnswered) {
+          if (idx === qObj.answer) {
+            style = 'bg-teal-50 border-forest text-forest font-bold';
+            statusIcon = '<span class="text-xs font-bold text-forest">✓ Correct</span>';
+          } else if (idx === chosenOpt) {
+            style = 'bg-red-50 border-red-300 text-red-800 font-semibold';
+            statusIcon = '<span class="text-xs font-bold text-red-700">✕ Your pick</span>';
+          } else {
+            style = 'bg-stone-50/60 border-stone-200/70 text-muted';
+          }
+        }
+
+        return `
+          <button onclick="selectMcqOption(${idx})" class="w-full p-3.5 rounded-2xl border text-left text-xs sm:text-sm transition flex items-center justify-between gap-3 ${style}">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-xs font-bold shrink-0">${letter}</span>
+              <span>${opt}</span>
+            </div>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      const expBox = document.getElementById('mcqExplanationBox');
+      if (hasAnswered) {
+        const isRight = chosenOpt === qObj.answer;
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `
+          <div class="flex items-center gap-2 text-xs font-bold ${isRight ? 'text-forest' : 'text-terracotta'}">
+            <i data-lucide="${isRight ? 'check-circle-2' : 'info'}" class="w-4 h-4"></i>
+            <span>${isRight ? 'Spot on!' : 'Concept Review:'}</span>
+          </div>
+          <p class="text-xs text-stone-700 leading-relaxed">${qObj.explanation}</p>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('mcqPrevBtn').disabled = activeMcqIndex === 0;
+      document.getElementById('mcqNextBtn').textContent = activeMcqIndex < questions.length - 1 ? 'Next Question →' : 'Restart Set ↺';
+      lucide.createIcons();
+    }
+
+    function selectMcqOption(optIdx) {
+      mcqUserAnswers[`${activeMcqSubjectId}-${activeMcqIndex}`] = optIdx;
+      renderMcqArena();
+    }
+
+    function prevMcqQuestion() {
+      if (activeMcqIndex > 0) {
+        activeMcqIndex--;
+        renderMcqArena();
+      }
+    }
+
+    function nextMcqQuestion() {
+      const total = subjectMcqBank[activeMcqSubjectId].questions.length;
+      if (activeMcqIndex < total - 1) {
+        activeMcqIndex++;
+      } else {
+        activeMcqIndex = 0;
+      }
+      renderMcqArena();
+    }
+
+    // ==================== TECH WORLD RADAR LOGIC ====================
+    function setTechNewsFilter(cat) {
+      activeTechNewsFilter = cat;
+      document.querySelectorAll('.news-tab').forEach(btn => {
+        btn.className = 'news-tab flex-1 py-1 px-2 rounded-lg text-muted hover:text-ink whitespace-nowrap transition';
+      });
+      const activeBtn = document.getElementById(`newsTab-${cat}`);
+      if (activeBtn) {
+        activeBtn.className = 'news-tab flex-1 py-1 px-2 rounded-lg bg-white text-ink shadow-xs whitespace-nowrap transition';
+      }
+      renderTechNews();
+    }
+
+    function openSavedNewsView() {
+      setTechNewsFilter('saved');
+    }
+
+    function refreshTechNews() {
+      newsRotationOffset = (newsRotationOffset + 1) % techWorldBulletins.length;
+      document.getElementById('techNewsTimestamp').textContent = 'Synced just now';
+      renderTechNews();
+      showToast('Tech World Radar updated with latest bulletins');
+    }
+
+    function renderTechNews() {
+      const container = document.getElementById('techNewsList');
+      const savedTotal = techWorldBulletins.filter(b => b.saved).length;
+      document.getElementById('savedNewsCount').textContent = savedTotal;
+
+      const rotated = [
+        ...techWorldBulletins.slice(newsRotationOffset),
+        ...techWorldBulletins.slice(0, newsRotationOffset)
+      ];
+
+      const filtered = rotated.filter(item => {
+        if (activeTechNewsFilter === 'saved') return item.saved;
+        if (activeTechNewsFilter === 'all') return true;
+        return item.category === activeTechNewsFilter;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-3.5 rounded-xl bg-stone-50 text-center text-xs text-muted">No saved tech updates yet. Click any item to bookmark it.</div>`;
+        return;
+      }
+
+      const displayItems = activeTechNewsFilter === 'all' ? filtered.slice(0, 4) : filtered;
+
+      container.innerHTML = displayItems.map(item => `
+        <div onclick="openTechNewsModal('${item.id}')" class="p-2.5 rounded-xl bg-stone-50/70 hover:bg-amber-50/45 border border-stone-200/70 hover:border-amber-200 cursor-pointer transition group">
+          <div class="flex items-center justify-between gap-1.5 mb-1">
+            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${item.badgeStyle}">${item.badge}</span>
+            ${item.saved ? '<i data-lucide="bookmark" class="w-3 h-3 text-terracotta fill-current"></i>' : '<i data-lucide="arrow-up-right" class="w-3 h-3 text-stone-400 group-hover:text-terracotta transition"></i>'}
+          </div>
+          <p class="text-xs font-bold text-ink group-hover:text-terracotta transition leading-snug">${item.title}</p>
+          <p class="text-[11px] text-muted mt-0.5 line-clamp-1">${item.subtitle}</p>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openTechNewsModal(id) {
+      const item = techWorldBulletins.find(b => b.id === id);
+      if (!item) return;
+      activeNewsModalItemId = id;
+
+      document.getElementById('newsModalBadge').textContent = item.badge;
+      document.getElementById('newsModalBadge').className = `px-2.5 py-1 rounded-full border text-[11px] font-bold uppercase ${item.badgeStyle}`;
+      document.getElementById('newsModalSource').textContent = item.source;
+      document.getElementById('newsModalTitle').textContent = item.title;
+      document.getElementById('newsModalMeta').textContent = item.subtitle;
+      document.getElementById('newsModalSummary').textContent = item.summary;
+      document.getElementById('newsModalTakeaway').textContent = item.takeaway;
+      document.getElementById('newsModalActionBtn').textContent = `${item.actionLabel} →`;
+
+      const bmBtn = document.getElementById('newsModalBookmarkBtn');
+      bmBtn.innerHTML = item.saved
+        ? `<i data-lucide="bookmark" class="w-3.5 h-3.5 text-terracotta fill-current"></i><span>Saved</span>`
+        : `<i data-lucide="bookmark" class="w-3.5 h-3.5"></i><span>Save Update</span>`;
+
+      const modal = document.getElementById('techNewsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeTechNewsModal() {
+      const modal = document.getElementById('techNewsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleActiveNewsBookmark() {
+      const item = techWorldBulletins.find(b => b.id === activeNewsModalItemId);
+      if (!item) return;
+      item.saved = !item.saved;
+      openTechNewsModal(item.id);
+      renderTechNews();
+      showToast(item.saved ? 'Saved to your Tech Radar bookmarks' : 'Removed from bookmarks');
+    }
+
+    function triggerNewsAction() {
+      const item = techWorldBulletins.find(b => b.id === activeNewsModalItemId);
+      closeTechNewsModal();
+      if (item && item.actionSection) {
+        if (item.actionSection === 'profile') {
+          openOwnProfile();
+        } else {
+          switchSection(item.actionSection);
+        }
+      }
+    }
+
+    function shareNewsToFeed() {
+      const item = techWorldBulletins.find(b => b.id === activeNewsModalItemId);
+      if (!item) return;
+      closeTechNewsModal();
+      openPostComposerModal('Project Milestone');
+      document.getElementById('modalPostText').value = `Sharing a key update from the Tech World Radar: ${item.title} — ${item.subtitle}. ${item.takeaway} #TechNews #StudentBuilders`;
+    }
+
+    // ==================== NAVIGATION & PER-SECTION SCROLL MEMORY ====================
+    function saveCurrentSectionScroll() {
+      sectionScrollPositions[currentSection] = window.scrollY;
+    }
+
+    window.addEventListener('scroll', () => {
+      sectionScrollPositions[currentSection] = window.scrollY;
+    }, { passive: true });
+
+    function updateNavIndicator() {
+      const activeBtn = document.querySelector(`.nav-tab[data-tab="${currentSection}"]`);
+      const indicator = document.getElementById('navIndicator');
+      if (activeBtn && indicator) {
+        indicator.style.left = activeBtn.offsetLeft + 'px';
+        indicator.style.width = activeBtn.offsetWidth + 'px';
+      }
+    }
+
+    function updateSearchBarState(sectionName) {
+      const wrapper = document.getElementById('globalSearchWrapper');
+      const input = document.getElementById('globalSearchInput');
+
+      if (sectionName === 'profile') {
+        wrapper.classList.remove('w-44', 'sm:w-64', 'md:w-72', 'opacity-100', 'scale-100');
+        wrapper.classList.add('w-0', 'opacity-0', 'scale-95', 'pointer-events-none');
+        if (currentSearchQuery) {
+          currentSearchQuery = '';
+          input.value = '';
+          document.getElementById('clearSearchBtn').classList.add('hidden');
+        }
+        return;
+      }
+
+      wrapper.classList.remove('w-0', 'opacity-0', 'scale-95', 'pointer-events-none');
+      wrapper.classList.add('w-44', 'sm:w-64', 'md:w-72', 'opacity-100', 'scale-100');
+
+      const placeholders = {
+        home: 'Search achievements, peers...',
+        internships: 'Search for Internship',
+        hackathons: 'Search for Hackathon',
+        learn: 'Search for skills'
+      };
+      input.placeholder = placeholders[sectionName] || 'Search...';
+    }
+
+    function switchSection(targetSection, explicitScrollY = null) {
+      saveCurrentSectionScroll();
+
+      if (targetSection === currentSection) {
+        if (explicitScrollY !== null) {
+          window.scrollTo({ top: explicitScrollY, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      if (currentSection !== 'profile') {
+        lastVisitedSection = currentSection;
+      }
+
+      const oldIndex = sectionOrder.indexOf(currentSection);
+      const newIndex = sectionOrder.indexOf(targetSection);
+      const slideClass = newIndex > oldIndex ? 'slide-right' : 'slide-left';
+
+      document.querySelectorAll('.app-section').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.classList.remove('slide-right', 'slide-left');
+      });
+
+      const nextEl = document.getElementById(`section-${targetSection}`);
+      nextEl.classList.remove('hidden');
+      void nextEl.offsetWidth;
+      nextEl.classList.add(slideClass);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active-tab', btn.dataset.tab === targetSection);
+      });
+
+      currentSection = targetSection;
+      updateNavIndicator();
+      updateSearchBarState(targetSection);
+      handleGlobalSearch(document.getElementById('globalSearchInput').value);
+
+      const targetScroll = explicitScrollY !== null
+        ? explicitScrollY
+        : (targetSection === 'profile' ? 0 : (sectionScrollPositions[targetSection] || 0));
+
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetScroll, behavior: 'instant' });
+        sectionScrollPositions[targetSection] = targetScroll;
+      });
+    }
+
+    function handleGlobalSearch(val) {
+      currentSearchQuery = val.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !currentSearchQuery);
+
+      if (currentSection === 'home') renderFeed();
+      if (currentSection === 'internships') renderInternships();
+      if (currentSection === 'hackathons') renderHackathons();
+      if (currentSection === 'learn') {
+        renderSkillCourses();
+        renderLearnTracks();
+      }
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      input.value = '';
+      handleGlobalSearch('');
+    }
+
+    // ==================== OPEN STUDENT PROFILE & RETURN TO SCROLL POSITION ====================
+    function returnFromProfile() {
+      const target = lastVisitedSection || 'home';
+      const savedY = sectionScrollPositions[target] || 0;
+      viewedPeerName = null;
+      switchSection(target, savedY);
+    }
+
+    function getPeerProfile(authorName) {
+      if (studentProfilesDirectory[authorName]) {
+        return studentProfilesDirectory[authorName];
+      }
+      const post = posts.find(p => p.author === authorName);
+      if (post) {
+        studentProfilesDirectory[authorName] = {
+          name: post.author,
+          headline: post.role,
+          location: 'India • Student Network',
+          batch: 'Verified Campus Builder',
+          bio: post.content,
+          avatar: post.avatar,
+          cover: defaultCover,
+          connected: false,
+          skills: ['Problem Solving', 'Web Development', 'Hackathons'],
+          projects: [
+            { tag: post.tag, tagColor: 'text-terracotta', year: '2026', title: post.milestoneBanner || 'Recent Student Milestone', desc: post.content }
+          ]
+        };
+        return studentProfilesDirectory[authorName];
+      }
+      return null;
+    }
+
+    function openStudentProfile(authorName) {
+      saveCurrentSectionScroll();
+      if (currentSection !== 'profile') {
+        lastVisitedSection = currentSection;
+      }
+
+      if (!authorName || authorName === profileData.name) {
+        viewedPeerName = null;
+        applyProfileToUI();
+        switchSection('profile', 0);
+        return;
+      }
+
+      const peer = getPeerProfile(authorName);
+      if (!peer) {
+        openOwnProfile();
+        return;
+      }
+
+      viewedPeerName = authorName;
+      applyProfileToUI();
+      switchSection('profile', 0);
+    }
+
+    function openOwnProfile() {
+      saveCurrentSectionScroll();
+      if (currentSection !== 'profile') {
+        lastVisitedSection = currentSection;
+      }
+      viewedPeerName = null;
+      applyProfileToUI();
+      switchSection('profile', 0);
+    }
+
+    function toggleViewedPeerConnection() {
+      if (!viewedPeerName) return;
+      const peerObj = studentProfilesDirectory[viewedPeerName];
+      if (!peerObj) return;
+
+      peerObj.connected = !peerObj.connected;
+
+      const suggestion = peerSuggestions.find(p => p.name === viewedPeerName);
+      if (suggestion) suggestion.connected = peerObj.connected;
+
+      applyProfileToUI();
+      renderPeerSuggestions();
+      showToast(peerObj.connected ? `Connected with ${viewedPeerName}` : `Disconnected from ${viewedPeerName}`);
+    }
+
+    // ==================== LINKEDIN-STYLE HOME FEED ====================
+    function formatPostBody(text) {
+      const escaped = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return escaped
+        .replace(/(#[a-zA-Z0-9_]+)/g, '<span class="text-forest font-semibold hover:underline cursor-pointer">$1</span>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+
+      const filtered = posts
+        .filter(p =>
+          !currentSearchQuery ||
+          p.author.toLowerCase().includes(currentSearchQuery) ||
+          p.role.toLowerCase().includes(currentSearchQuery) ||
+          p.content.toLowerCase().includes(currentSearchQuery) ||
+          p.tag.toLowerCase().includes(currentSearchQuery)
+        )
+        .sort((a, b) => b.timestamp - a.timestamp);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="editorial-card rounded-2xl p-8 text-center text-sm text-muted">No matching student achievements or posts found for "${currentSearchQuery}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => `
+        <article class="editorial-card rounded-2xl overflow-hidden">
+          ${post.milestoneBanner ? `
+            <div class="px-5 py-2 bg-gradient-to-r from-amber-50 via-orange-50/70 to-teal-50/50 border-b border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-stone-700">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
+              <span>${post.milestoneBanner}</span>
+            </div>
+          ` : ''}
+
+          <div class="p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <img
+                  onclick="openStudentProfile('${escapeAttr(post.author)}')"
+                  src="${post.avatar}"
+                  alt="${post.author}"
+                  class="w-12 h-12 rounded-full object-cover border border-stone-200 shrink-0 cursor-pointer hover:ring-2 hover:ring-terracotta/40 transition"
+                />
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onclick="openStudentProfile('${escapeAttr(post.author)}')"
+                      class="font-bold text-sm text-ink hover:text-terracotta hover:underline cursor-pointer text-left transition"
+                    >${post.author}</button>
+                    <span class="text-[11px] font-medium text-muted">• ${post.connection}</span>
+                  </div>
+                  <p class="text-xs text-muted line-clamp-1">${post.role}</p>
+                  <p class="text-[11px] text-stone-400 flex items-center gap-1 mt-0.5">
+                    <span>${post.time}</span>
+                    <span>•</span>
+                    <i data-lucide="globe" class="w-3 h-3"></i>
+                  </p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 text-ink border border-stone-200/80 text-[11px] font-semibold shrink-0">${post.tag}</span>
+            </div>
+
+            <div class="mt-3.5 text-sm text-stone-800 leading-relaxed">${formatPostBody(post.content)}</div>
+          </div>
+
+          ${post.image ? `
+            <div class="bg-stone-100 border-y border-stone-200/70">
+              <img src="${post.image}" alt="Achievement media" class="w-full max-h-80 object-cover" />
+            </div>
+          ` : ''}
+
+          <div class="px-5 py-2.5 flex items-center justify-between text-xs text-muted border-b border-stone-100">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-terracotta text-white text-[9px]">👏</span>
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-forest text-white text-[9px] -ml-1">❤️</span>
+              <span class="font-medium text-stone-600 ml-0.5">${post.likes} reactions</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleComments(${post.id})" class="hover:underline hover:text-ink">${post.commentsList.length} comments</button>
+              <span>•</span>
+              <span>${post.reposts} reposts</span>
+            </div>
+          </div>
+
+          <div class="px-2 sm:px-4 py-1.5 grid grid-cols-4 gap-1 text-xs font-semibold text-muted">
+            <button onclick="toggleLikePost(${post.id})" class="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-stone-100 ${post.liked ? 'text-terracotta font-bold' : ''} transition">
+              <i data-lucide="thumbs-up" class="w-4 h-4 ${post.liked ? 'fill-current' : ''}"></i>
+              <span>${post.liked ? 'Liked' : 'Like'}</span>
+            </button>
+            <button onclick="toggleComments(${post.id})" class="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-stone-100 hover:text-ink transition">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+              <span>Comment</span>
+            </button>
+            <button onclick="repostAchievement(${post.id})" class="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-stone-100 hover:text-ink transition">
+              <i data-lucide="repeat-2" class="w-4 h-4"></i>
+              <span>Repost</span>
+            </button>
+            <button onclick="showToast('Achievement link copied to clipboard')" class="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-stone-100 hover:text-ink transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send</span>
+            </button>
+          </div>
+
+          ${post.showComments ? `
+            <div class="px-5 py-4 bg-stone-50/80 border-t border-stone-200/70 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${profileData.avatar}" class="w-8 h-8 rounded-full object-cover border border-stone-200 shrink-0" />
+                <div class="flex-1 flex items-center gap-2">
+                  <input
+                    id="commentInput-${post.id}"
+                    type="text"
+                    onkeydown="if(event.key==='Enter') addCommentToPost(${post.id})"
+                    placeholder="Add a congratulatory comment..."
+                    class="flex-1 px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs text-ink focus:outline-none focus:border-forest"
+                  />
+                  <button onclick="addCommentToPost(${post.id})" class="px-3.5 py-2 rounded-full bg-forest text-white text-xs font-semibold hover:bg-teal-800 transition">Post</button>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                ${post.commentsList.length ? post.commentsList.map(c => `
+                  <div class="p-3 rounded-2xl bg-white border border-stone-200/70 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-ink">${c.author}</span>
+                      <span class="text-[11px] text-muted">${c.role}</span>
+                    </div>
+                    <p class="text-stone-700 mt-1">${c.text}</p>
+                  </div>
+                `).join('') : '<p class="text-xs text-muted text-center py-1">Be the first to congratulate on this milestone.</p>'}
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openPostComposerModal(defaultTag = 'Project Milestone', focusMedia = false) {
+      document.getElementById('modalComposerAvatar').src = profileData.avatar;
+      document.getElementById('modalComposerName').textContent = profileData.name;
+      document.getElementById('modalPostTag').value = defaultTag;
+      document.getElementById('modalPostText').value = '';
+      clearPostImage();
+
+      const modal = document.getElementById('postComposerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      if (!focusMedia) {
+        setTimeout(() => document.getElementById('modalPostText').focus(), 50);
+      }
+    }
+
+    function closePostComposerModal() {
+      const modal = document.getElementById('postComposerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handlePostImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        previewPostImage(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewPostImage(url) {
+      pendingPostImage = url.trim();
+      const wrap = document.getElementById('modalPostImagePreviewWrap');
+      const img = document.getElementById('modalPostImagePreview');
+      if (pendingPostImage) {
+        img.src = pendingPostImage;
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function clearPostImage() {
+      pendingPostImage = '';
+      document.getElementById('modalPostImageUrl').value = '';
+      document.getElementById('modalPostImagePreviewWrap').classList.add('hidden');
+    }
+
+    function publishAchievementFromModal() {
+      const text = document.getElementById('modalPostText').value.trim();
+      const tag = document.getElementById('modalPostTag').value;
+      if (!text) {
+        showToast('Please write a message about your achievement first');
+        return;
+      }
+
+      posts.unshift({
+        id: Date.now(),
+        timestamp: Date.now(),
+        author: profileData.name,
+        connection: 'You',
+        role: profileData.headline,
+        avatar: profileData.avatar,
+        time: 'Just now',
+        tag: tag,
+        milestoneBanner: `${profileData.name} shared a new ${tag.replace(/^[^\w]+/, '')}`,
+        content: text,
+        image: pendingPostImage,
+        likes: 1,
+        liked: true,
+        reposts: 0,
+        showComments: false,
+        commentsList: []
+      });
+
+      closePostComposerModal();
+      renderFeed();
+      showToast('Your achievement is now live on the student feed');
+    }
+
+    function toggleLikePost(id) {
+      const item = posts.find(p => p.id === id);
+      if (item) {
+        item.liked = !item.liked;
+        item.likes += item.liked ? 1 : -1;
+        renderFeed();
+      }
+    }
+
+    function toggleComments(id) {
+      const item = posts.find(p => p.id === id);
+      if (item) {
+        item.showComments = !item.showComments;
+        renderFeed();
+      }
+    }
+
+    function addCommentToPost(id) {
+      const input = document.getElementById(`commentInput-${id}`);
+      const text = input?.value.trim();
+      if (!text) return;
+      const item = posts.find(p => p.id === id);
+      if (item) {
+        item.commentsList.push({
+          author: profileData.name,
+          role: '1st Year B.Tech CSE • PWIOI',
+          text: text
+        });
+        item.showComments = true;
+        renderFeed();
+      }
+    }
+
+    function repostAchievement(id) {
+      const item = posts.find(p => p.id === id);
+      if (item) {
+        item.reposts += 1;
+        renderFeed();
+        showToast(`Reposted ${item.author}'s achievement to your network`);
+      }
+    }
+
+    // ==================== NETWORK & STUDENT MESSAGING ====================
+    function setNetworkFilter(filterKey) {
+      activeNetworkFilter = filterKey;
+      document.querySelectorAll('.net-tab').forEach(btn => {
+        btn.className = 'net-tab py-1 rounded-lg text-muted hover:text-ink transition';
+      });
+      const activeBtn = document.getElementById(`netTab-${filterKey}`);
+      if (activeBtn) activeBtn.className = 'net-tab py-1 rounded-lg bg-white text-ink shadow-xs transition';
+      renderPeerSuggestions();
+    }
+
+    function filterNetworkPeers(q) {
+      networkSearchQuery = q.trim().toLowerCase();
+      renderPeerSuggestions();
+    }
+
+    function updateNetworkUnreadCount() {
+      const unreadTotal = Object.values(conversations).filter(c => c.unread).length;
+      const badge = document.getElementById('networkUnreadBadge');
+      if (badge) {
+        badge.textContent = unreadTotal;
+        badge.classList.toggle('hidden', unreadTotal === 0);
+      }
+    }
+
+    function renderPeerSuggestions() {
+      updateNetworkUnreadCount();
+      const container = document.getElementById('peerSuggestionsList');
+
+      const filteredPeers = peerSuggestions.filter(peer => {
+        const convo = conversations[peer.name];
+        const hasChat = Boolean(convo && convo.messages && convo.messages.length > 0);
+        if (activeNetworkFilter === 'connected' && !peer.connected) return false;
+        if (activeNetworkFilter === 'chats' && !hasChat) return false;
+        if (networkSearchQuery) {
+          return peer.name.toLowerCase().includes(networkSearchQuery) ||
+                 peer.role.toLowerCase().includes(networkSearchQuery);
+        }
+        return true;
+      });
+
+      if (!filteredPeers.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-stone-50 text-center text-xs text-muted">No students match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredPeers.map(peer => {
+        const convo = conversations[peer.name];
+        const lastMsg = convo && convo.messages.length ? convo.messages[convo.messages.length - 1] : null;
+        const isUnread = Boolean(convo && convo.unread);
+
+        return `
+          <div class="p-2.5 rounded-2xl border transition ${isUnread ? 'bg-amber-50/40 border-amber-200/80' : 'bg-stone-50/50 border-stone-200/60 hover:bg-white'}">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <div class="relative shrink-0">
+                <img onclick="openStudentProfile('${escapeAttr(peer.name)}')" src="${peer.avatar}" alt="${peer.name}" class="w-10 h-10 rounded-full object-cover border border-stone-200 cursor-pointer" />
+                ${peer.online ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0"></span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <button type="button" onclick="openStudentProfile('${escapeAttr(peer.name)}')" class="text-xs font-bold text-ink hover:text-terracotta hover:underline truncate block text-left">${peer.name}</button>
+                  ${isUnread ? '<span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>' : ''}
+                </div>
+                <p class="text-[11px] text-muted line-clamp-1 leading-snug">${peer.role}</p>
+
+                ${lastMsg ? `
+                  <button type="button" onclick="openDirectMessage('${escapeAttr(peer.name)}')" class="mt-1 text-[11px] text-left line-clamp-1 w-full ${isUnread ? 'font-semibold text-ink' : 'text-stone-500'} hover:text-forest transition">
+                    ${lastMsg.sender === 'me' ? 'You: ' : ''}${lastMsg.text}
+                  </button>
+                ` : ''}
+
+                <div class="mt-2 flex items-center gap-1.5">
+                  <button
+                    onclick="togglePeerConnect(${peer.id})"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition flex items-center gap-1 ${peer.connected ? 'bg-white text-forest border border-stone-200' : 'border border-ink text-ink hover:bg-stone-100'}"
+                  >
+                    <i data-lucide="${peer.connected ? 'check' : 'user-plus'}" class="w-3 h-3"></i>
+                    <span>${peer.connected ? 'Connected' : 'Connect'}</span>
+                  </button>
+
+                  <button
+                    onclick="openDirectMessage('${escapeAttr(peer.name)}')"
+                    class="px-2.5 py-1 rounded-full bg-ink hover:bg-terracotta text-white text-[11px] font-semibold transition flex items-center gap-1"
+                  >
+                    <i data-lucide="message-square" class="w-3 h-3"></i>
+                    <span>Message</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function togglePeerConnect(id) {
+      const peer = peerSuggestions.find(p => p.id === id);
+      if (peer) {
+        peer.connected = !peer.connected;
+        if (studentProfilesDirectory[peer.name]) {
+          studentProfilesDirectory[peer.name].connected = peer.connected;
+        }
+        renderPeerSuggestions();
+        if (activeChatPeerName === peer.name) {
+          syncChatHeaderConnectionBtn();
+        }
+        if (peer.connected) showToast(`Connected with ${peer.name}`);
+      }
+    }
+
+    function openDirectMessage(peerName) {
+      if (!peerName) return;
+      const peerInfo = getPeerProfile(peerName);
+      if (!peerInfo) return;
+
+      activeChatPeerName = peerName;
+
+      if (!conversations[peerName]) {
+        conversations[peerName] = {
+          unread: false,
+          messages: [
+            { sender: 'peer', text: `Hi ${profileData.name.split(' ')[0]}! Great to connect on Intern.`, time: 'Just now' }
+          ]
+        };
+      } else {
+        conversations[peerName].unread = false;
+      }
+      persistChats();
+
+      document.getElementById('dmPeerAvatar').src = peerInfo.avatar;
+      document.getElementById('dmPeerNameBtn').textContent = peerInfo.name;
+      document.getElementById('dmPeerStatus').textContent = peerInfo.headline;
+      syncChatHeaderConnectionBtn();
+
+      renderDmThreadTabs();
+      renderDmMessages();
+
+      const drawer = document.getElementById('directMessageDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+
+      renderPeerSuggestions();
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('dmMessageInput').focus(), 60);
+    }
+
+    function closeDirectMessage() {
+      const drawer = document.getElementById('directMessageDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function syncChatHeaderConnectionBtn() {
+      const peerObj = studentProfilesDirectory[activeChatPeerName];
+      const btn = document.getElementById('dmConnectQuickBtn');
+      if (!peerObj || !btn) return;
+      btn.textContent = peerObj.connected ? '✓ Connected' : '+ Connect';
+      btn.className = peerObj.connected
+        ? 'px-2.5 py-1 rounded-full bg-teal-500/20 text-[11px] font-semibold text-teal-300 transition'
+        : 'px-2.5 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-[11px] font-semibold text-amber-300 transition';
+    }
+
+    function toggleChatPeerConnection() {
+      const peerObj = studentProfilesDirectory[activeChatPeerName];
+      if (!peerObj) return;
+      peerObj.connected = !peerObj.connected;
+
+      const suggestion = peerSuggestions.find(p => p.name === activeChatPeerName);
+      if (suggestion) suggestion.connected = peerObj.connected;
+
+      syncChatHeaderConnectionBtn();
+      renderPeerSuggestions();
+      showToast(peerObj.connected ? `Connected with ${activeChatPeerName}` : `Disconnected from ${activeChatPeerName}`);
+    }
+
+    function renderDmThreadTabs() {
+      const container = document.getElementById('dmThreadTabs');
+      const allChatNames = Array.from(new Set([
+        ...peerSuggestions.map(p => p.name),
+        ...Object.keys(conversations)
+      ]));
+
+      container.innerHTML = allChatNames.map(name => {
+        const isActive = name === activeChatPeerName;
+        const firstName = name.split(' ')[0];
+        const hasUnread = Boolean(conversations[name]?.unread);
+        return `
+          <button
+            onclick="openDirectMessage('${escapeAttr(name)}')"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition ${isActive ? 'bg-ink text-white' : 'bg-white border border-stone-200 text-muted hover:text-ink'}"
+          >
+            <span>${firstName}</span>
+            ${hasUnread ? '<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDmMessages() {
+      const body = document.getElementById('dmMessagesBody');
+      const thread = conversations[activeChatPeerName]?.messages || [];
+
+      body.innerHTML = thread.map(msg => {
+        const isMe = msg.sender === 'me';
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed ${isMe ? 'bg-forest text-white rounded-br-xs' : 'bg-white border border-stone-200 text-ink rounded-bl-xs shadow-2xs'}">
+              ${msg.text}
+            </div>
+            <span class="text-[10px] text-stone-400 mt-0.5 px-1">${msg.time}</span>
+          </div>
+        `;
+      }).join('');
+
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('dmMessageInput').value = text;
+      sendDirectMessage();
+    }
+
+    function sendDirectMessage() {
+      const input = document.getElementById('dmMessageInput');
+      const text = input.value.trim();
+      if (!text || !activeChatPeerName) return;
+
+      if (!conversations[activeChatPeerName]) {
+        conversations[activeChatPeerName] = { unread: false, messages: [] };
+      }
+
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      conversations[activeChatPeerName].messages.push({
+        sender: 'me',
+        text: text,
+        time: nowStr
+      });
+      input.value = '';
+      persistChats();
+      renderDmMessages();
+      renderPeerSuggestions();
+
+      const replyingPeer = activeChatPeerName;
+      setTimeout(() => {
+        const replies = [
+          `Sounds awesome! Let's sync up on our tech stack and timeline.`,
+          `Definitely in—drop your GitHub link whenever you're ready!`,
+          `Thanks for reaching out, ${profileData.name.split(' ')[0]}! Excited to collaborate.`
+        ];
+        const replyText = replies[Math.floor(Math.random() * replies.length)];
+        conversations[replyingPeer].messages.push({
+          sender: 'peer',
+          text: replyText,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        if (activeChatPeerName !== replyingPeer) {
+          conversations[replyingPeer].unread = true;
+        }
+        persistChats();
+        if (activeChatPeerName === replyingPeer) {
+          renderDmMessages();
+        }
+        renderPeerSuggestions();
+      }, 900);
+    }
+
+    // ==================== INTERNSHIPS ====================
+    function filterInternships(cat) {
+      activeInternshipCategory = cat;
+      document.querySelectorAll('.intern-filter').forEach(btn => {
+        const isMatch = btn.textContent.includes(cat) || (cat === 'All' && btn.textContent.includes('All'));
+        btn.className = isMatch
+          ? 'intern-filter active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white'
+          : 'intern-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-muted hover:text-ink';
+      });
+      renderInternships();
+    }
+
+    function renderInternships() {
+      const grid = document.getElementById('internshipsGrid');
+      const list = internships.filter(item => {
+        const matchCat = activeInternshipCategory === 'All' || item.category === activeInternshipCategory;
+        const matchQ = !currentSearchQuery ||
+          item.title.toLowerCase().includes(currentSearchQuery) ||
+          item.company.toLowerCase().includes(currentSearchQuery) ||
+          item.tags.some(t => t.toLowerCase().includes(currentSearchQuery));
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full editorial-card rounded-2xl p-8 text-center text-sm text-muted">No internships match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-bold text-ink">${item.company}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-forest text-[11px] font-semibold">${item.category}</span>
+            </div>
+            <h3 class="font-bold text-base text-ink mt-3">${item.title}</h3>
+            <p class="text-xs text-muted mt-1 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${item.location}
+            </p>
+
+            <div class="mt-4 grid grid-cols-2 gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200/70 text-xs">
+              <div>
+                <span class="text-muted block text-[11px]">Stipend</span>
+                <strong class="text-ink">${item.stipend}</strong>
+              </div>
+              <div>
+                <span class="text-muted block text-[11px]">Duration</span>
+                <strong class="text-ink">${item.duration}</strong>
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-[11px] font-medium text-stone-700">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <button
+            onclick="applyInternship(${item.id})"
+            class="mt-5 w-full py-2.5 rounded-xl text-xs font-semibold transition ${item.applied ? 'bg-teal-50 text-forest border border-teal-200' : 'bg-ink hover:bg-stone-800 text-white'}"
+          >
+            ${item.applied ? '✓ Application Submitted' : 'Quick Apply Now'}
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function applyInternship(id) {
+      const role = internships.find(i => i.id === id);
+      if (role && !role.applied) {
+        role.applied = true;
+        renderInternships();
+        showToast(`Applied to ${role.title} at ${role.company}`);
+      }
+    }
+
+    // ==================== HACKATHONS ====================
+    function renderHackathons() {
+      const grid = document.getElementById('hackathonsGrid');
+      const list = hackathons.filter(h =>
+        !currentSearchQuery ||
+        h.name.toLowerCase().includes(currentSearchQuery) ||
+        h.organizer.toLowerCase().includes(currentSearchQuery) ||
+        h.mode.toLowerCase().includes(currentSearchQuery)
+      );
+
+      const regCount = hackathons.filter(h => h.registered).length;
+      document.getElementById('hackRegisteredBadge').textContent = regCount;
+      document.getElementById('sidebarHackCount').textContent = regCount;
+
+      grid.innerHTML = list.map(h => `
+        <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-terracotta text-xs font-bold">${h.prize}</span>
+              <span class="text-xs font-semibold text-muted">${h.date}</span>
+            </div>
+            <h3 class="font-bold text-lg text-ink mt-3">${h.name}</h3>
+            <p class="text-xs text-muted mt-1">Hosted by <strong class="text-ink">${h.organizer}</strong> • ${h.mode}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+            ${h.registered
+              ? `<span class="text-xs font-bold text-forest flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Registered (${h.team})</span>`
+              : `<span class="text-xs text-muted">Open for 1–4 member squads</span>`
+            }
+            <button
+              onclick="openHackathonModal(${h.id})"
+              class="px-4 py-2 rounded-xl text-xs font-semibold transition ${h.registered ? 'bg-stone-100 text-ink hover:bg-stone-200' : 'bg-terracotta hover:bg-orange-800 text-white'}"
+            >
+              ${h.registered ? 'Edit Squad' : 'Register Now'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openHackathonModal(id) {
+      selectedHackathonId = id;
+      const h = hackathons.find(item => item.id === id);
+      document.getElementById('hackModalTitle').textContent = h.name;
+      document.getElementById('hackModalSub').textContent = `${h.organizer} • ${h.date} • ${h.mode}`;
+      if (h.team) document.getElementById('hackTeamName').value = h.team;
+      const modal = document.getElementById('hackathonModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHackathonModal() {
+      const modal = document.getElementById('hackathonModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmHackathonRegistration() {
+      const h = hackathons.find(item => item.id === selectedHackathonId);
+      const team = document.getElementById('hackTeamName').value.trim() || 'Solo Builder';
+      if (h) {
+        h.registered = true;
+        h.team = team;
+        renderHackathons();
+        closeHackathonModal();
+        showToast(`Registered ${team} for ${h.name}`);
+      }
+    }
+
+    // ==================== LEARN: AI MOCK INTERVIEW TRACKS ====================
+    function renderLearnTracks() {
+      const grid = document.getElementById('learnTracksGrid');
+      const filtered = interviewTracks.filter(t =>
+        !currentSearchQuery ||
+        t.name.toLowerCase().includes(currentSearchQuery) ||
+        t.level.toLowerCase().includes(currentSearchQuery)
+      );
+
+      grid.innerHTML = filtered.map(track => {
+        const active = track.id === currentTrack.id;
+        return `
+          <button onclick="selectInterviewTrack('${track.id}')" class="editorial-card rounded-2xl p-4 text-left transition ${active ? 'ring-2 ring-forest bg-teal-50/30' : ''}">
+            <span class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-forest' : 'text-muted'}">${track.level}</span>
+            <h3 class="font-bold text-sm text-ink mt-1">${track.name}</h3>
+            <p class="text-xs text-muted mt-1">3 Timed Questions • AI Rubric</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectInterviewTrack(trackId) {
+      const found = interviewTracks.find(t => t.id === trackId);
+      if (found) {
+        currentTrack = found;
+        currentQIndex = 0;
+        renderLearnTracks();
+        loadArenaQuestion();
+      }
+    }
+
+    function loadArenaQuestion() {
+      const qObj = currentTrack.questions[currentQIndex];
+      document.getElementById('arenaTrackBadge').textContent = currentTrack.name;
+      document.getElementById('arenaProgressText').textContent = `Question ${currentQIndex + 1} of ${currentTrack.questions.length}`;
+      document.getElementById('arenaQuestion').textContent = qObj.q;
+      document.getElementById('arenaAnswerInput').value = '';
+      document.getElementById('arenaFeedback').classList.add('hidden');
+      startArenaTimer();
+    }
+
+    function startArenaTimer() {
+      clearInterval(timerInterval);
+      timerSeconds = 120;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) clearInterval(timerInterval);
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('arenaTimer').textContent = `${mins}:${secs}`;
+    }
+
+    function submitInterviewAnswer() {
+      const ans = document.getElementById('arenaAnswerInput').value.trim();
+      const qObj = currentTrack.questions[currentQIndex];
+      const wordCount = ans ? ans.split(/\s+/).length : 0;
+      const score = Math.min(98, Math.max(45, 52 + wordCount * 2));
+
+      const fb = document.getElementById('arenaFeedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest">AI Evaluation Score: ${score}/100</span>
+          <button onclick="nextInterviewQuestion()" class="px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-semibold">
+            ${currentQIndex < currentTrack.questions.length - 1 ? 'Next Question →' : 'Finish Session ✓'}
+          </button>
+        </div>
+        <p class="text-xs text-stone-700 leading-relaxed"><strong>Sample Strong Answer:</strong> ${qObj.ideal}</p>
+      `;
+    }
+
+    function nextInterviewQuestion() {
+      if (currentQIndex < currentTrack.questions.length - 1) {
+        currentQIndex++;
+        loadArenaQuestion();
+      } else {
+        completedMocks++;
+        document.getElementById('sidebarMockCount').textContent = `${completedMocks} completed`;
+        currentQIndex = 0;
+        loadArenaQuestion();
+        showToast('AI Mock interview round completed!');
+      }
+    }
+
+    function resetInterviewArena() {
+      currentQIndex = 0;
+      loadArenaQuestion();
+    }
+
+    // ==================== PROFILE & NOTIFICATIONS ====================
+    function applyProfileToUI() {
+      const peerObj = viewedPeerName ? getPeerProfile(viewedPeerName) : null;
+      const isPeer = Boolean(peerObj);
+      const activeProfile = isPeer ? peerObj : profileData;
+      const backLabel = `Back to ${sectionLabels[lastVisitedSection] || 'Feed'}`;
+
+      document.getElementById('viewingPeerBanner').classList.toggle('hidden', !isPeer);
+      if (isPeer) {
+        document.getElementById('viewingPeerLabel').textContent = activeProfile.name;
+        document.getElementById('returnFromPeerLabel').textContent = backLabel;
+      }
+
+      document.getElementById('changeCoverBtn').classList.toggle('hidden', isPeer);
+      document.getElementById('changeAvatarBtn').classList.toggle('hidden', isPeer);
+      document.getElementById('editProfilePrimaryBtn').classList.toggle('hidden', isPeer);
+      document.getElementById('profileNotificationsCard').classList.toggle('hidden', isPeer);
+
+      const connectBtn = document.getElementById('connectViewedPeerBtn');
+      const msgBtn = document.getElementById('messageViewedPeerBtn');
+      connectBtn.classList.toggle('hidden', !isPeer);
+      msgBtn.classList.toggle('hidden', !isPeer);
+
+      if (isPeer) {
+        connectBtn.innerHTML = activeProfile.connected
+          ? `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Connected</span>`
+          : `<i data-lucide="user-plus" class="w-3.5 h-3.5"></i><span>Connect</span>`;
+        connectBtn.className = activeProfile.connected
+          ? 'px-4 py-2 rounded-xl bg-stone-100 border border-stone-200 text-forest text-xs sm:text-sm font-semibold transition flex items-center gap-2'
+          : 'px-4 py-2 rounded-xl bg-forest hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2';
+      }
+
+      document.getElementById('profileFixedName').textContent = activeProfile.name;
+      document.getElementById('profileFixedHeadline').textContent = activeProfile.headline;
+      document.getElementById('profileLocationText').textContent = activeProfile.location;
+      document.getElementById('profileBatchText').textContent = activeProfile.batch || 'Batch of 2026–2030 • Computer Science & AI';
+      document.getElementById('profileBioText').textContent = activeProfile.bio;
+      document.getElementById('profileAvatarImg').src = activeProfile.avatar;
+      document.getElementById('profileCoverBanner').style.backgroundImage = `url('${activeProfile.cover}')`;
+
+      const skills = Array.isArray(activeProfile.skills) ? activeProfile.skills : defaultProfileData.skills;
+      document.getElementById('profileSkillsList').innerHTML = skills
+        .map(s => `<span class="px-3 py-1.5 rounded-xl bg-stone-100 text-xs font-semibold text-ink">${s}</span>`)
+        .join('');
+
+      const projects = Array.isArray(activeProfile.projects) ? activeProfile.projects : defaultProfileData.projects;
+      document.getElementById('profileProjectsGrid').innerHTML = projects
+        .map(proj => `
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold ${proj.tagColor || 'text-terracotta'}">${proj.tag}</span>
+              <span class="text-[11px] text-muted">${proj.year}</span>
+            </div>
+            <h4 class="font-bold text-sm text-ink mt-1">${proj.title}</h4>
+            <p class="text-xs text-muted mt-1 leading-relaxed">${proj.desc}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('sidebarNameText').textContent = profileData.name;
+      document.getElementById('sidebarHeadline').textContent = profileData.headline;
+      document.getElementById('sidebarAvatar').src = profileData.avatar;
+      document.getElementById('composerAvatar').src = profileData.avatar;
+      document.getElementById('sidebarCoverMini').style.backgroundImage = `url('${profileData.cover}')`;
+      lucide.createIcons();
+    }
+
+    function openEditProfileModal() {
+      document.getElementById('editNameInput').value = profileData.name;
+      document.getElementById('editHeadlineInput').value = profileData.headline;
+      document.getElementById('editLocationInput').value = profileData.location;
+      document.getElementById('editBioInput').value = profileData.bio;
+      document.getElementById('editAvatarUrl').value = profileData.avatar;
+      document.getElementById('editCoverUrl').value = profileData.cover;
+      document.getElementById('modalAvatarPreview').src = profileData.avatar;
+
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeEditProfileModal() {
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setAvatarPreset(url) {
+      document.getElementById('editAvatarUrl').value = url;
+      document.getElementById('modalAvatarPreview').src = url;
+    }
+
+    function handleImageFileUpload(event, targetType) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (targetType === 'avatar') {
+          document.getElementById('editAvatarUrl').value = e.target.result;
+          document.getElementById('modalAvatarPreview').src = e.target.result;
+        } else {
+          document.getElementById('editCoverUrl').value = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileChanges() {
+      profileData.name = document.getElementById('editNameInput').value.trim() || 'Sahadeb Das';
+      profileData.headline = document.getElementById('editHeadlineInput').value.trim() || profileData.headline;
+      profileData.location = document.getElementById('editLocationInput').value.trim() || profileData.location;
+      profileData.bio = document.getElementById('editBioInput').value.trim() || profileData.bio;
+      profileData.avatar = document.getElementById('editAvatarUrl').value.trim() || defaultAvatar;
+      profileData.cover = document.getElementById('editCoverUrl').value.trim() || defaultCover;
+
+      localStorage.setItem('intern_profile_v1', JSON.stringify(profileData));
+      applyProfileToUI();
+      closeEditProfileModal();
+      showToast('Profile details and photos updated');
+    }
+
+    function renderNotifications() {
+      const container = document.getElementById('profileNotificationsList');
+      const unreadCount = notifications.filter(n => n.unread).length;
+
+      document.getElementById('profileUnreadBadge').textContent = `${unreadCount} Unread`;
+      document.getElementById('navUnreadDot').classList.toggle('hidden', unreadCount === 0);
+
+      const list = notifications.filter(n => {
+        if (activeNotifFilter === 'unread') return n.unread;
+        if (activeNotifFilter === 'hackathons') return n.category === 'hackathons';
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-muted bg-stone-50 rounded-xl">No notifications in this view.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(n => `
+        <div class="p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${n.unread ? 'bg-amber-50/45 border-amber-200/80' : 'bg-stone-50/70 border-stone-200/70'}">
+          <div class="flex items-start gap-3">
+            <span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${n.unread ? 'bg-terracotta' : 'bg-stone-300'}"></span>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-ink">${n.title}</p>
+              <p class="text-xs text-muted mt-0.5">${n.desc}</p>
+              <span class="text-[11px] text-stone-400 mt-1 inline-block">${n.time}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchSection('${n.target}')" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-ink hover:bg-stone-100">Open</button>
+            <button onclick="toggleNotificationRead(${n.id})" title="Toggle read" class="p-1 text-muted hover:text-ink">
+              <i data-lucide="${n.unread ? 'check' : 'rotate-ccw'}" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterNotifications(filterKey) {
+      activeNotifFilter = filterKey;
+      document.querySelectorAll('.notif-filter').forEach(btn => {
+        btn.className = 'notif-filter px-2.5 py-1 rounded-lg text-muted hover:text-ink';
+      });
+      const activeBtn = document.getElementById(`notifTab-${filterKey}`);
+      if (activeBtn) activeBtn.className = 'notif-filter px-2.5 py-1 rounded-lg bg-white text-ink shadow-xs';
+      renderNotifications();
+    }
+
+    function toggleNotificationRead(id) {
+      const item = notifications.find(n => n.id === id);
+      if (item) {
+        item.unread = !item.unread;
+        renderNotifications();
+      }
+    }
+
+    function markAllNotificationsRead() {
+      notifications.forEach(n => n.unread = false);
+      renderNotifications();
+      showToast('All notifications marked as read');
+    }
+
+    // ==================== TOAST & INIT ====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    window.addEventListener('resize', updateNavIndicator);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyProfileToUI();
+      renderFeed();
+      renderTechNews();
+      renderPeerSuggestions();
+      renderInternships();
+      renderHackathons();
+      renderSkillCourses();
+      renderMcqArena();
+      renderLearnTracks();
+      loadArenaQuestion();
+      renderNotifications();
+      lucide.createIcons();
+      requestAnimationFrame(updateNavIndicator);
+    });
+  </script>
+</body>
+</html>
